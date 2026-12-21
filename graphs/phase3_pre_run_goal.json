@@ -1,0 +1,76 @@
+{
+  "id": "GOAL-elnino-rockies-demo-003",
+  "parent_goal_id": "GOAL-elnino-rockies-demo-002",
+  "title": "Phase 3 Expansion: Empirical Validation of Global Warming & Underlying Climate Feedback Loops",
+  "stage": "pre_run",
+  "user_intent": "Rather than taking global warming as a given premise, independently validate the instrumental warming trend and empirically test the underlying physical feedback loops (Planck stabilizing, water vapor/lapse rate, Arctic ice-albedo amplification, ENSO-coupled carbon-cycle feedback, and cloud/aerosol uncertainty) using public NASA GISS, NOAA GML, and NSIDC datasets on Google Colab, with live hash-chained records and principled layman communication.",
+  "compute_backend": "Google Colab (remote ephemeral VM)",
+  "waves": [
+    {
+      "id": "W1",
+      "label": "Live Pre-Run Seal & Public Agency Data Acquisition (NASA GISS, NOAA GML, NSIDC)",
+      "nodes": [
+        {
+          "id": "P3_N1_pre_run_seal_and_design",
+          "label": "Seal Phase-3 pre-run graph & feedback validation protocol before compute",
+          "state": "passed",
+          "summary": "Defined 5 feedback tests (Planck, water vapor/Clausius-Clapeyron, Arctic ice-albedo, ENSO-CO2 carbon-cycle feedback, and cloud/aerosol uncertainty bounds) with anti-spurious-correlation checks."
+        },
+        {
+          "id": "P3_N2_colab_climate_data_ingest",
+          "label": "Fetch NASA GISTEMP v4 (global + zonal, 1880-2026), NOAA CO2/CH4, ONI & NSIDC Arctic Sea Ice on Colab",
+          "state": "pending",
+          "summary": "Pull independent public instrumental archives directly on Google Colab with 4-attempt HTTP backoff."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Empirical Feedback Quantification & Epistemic Audit (Colab)",
+      "nodes": [
+        {
+          "id": "P3_N3_colab_feedback_tests",
+          "label": "Test ENSO-adjusted warming trend, radiative forcing vs Planck baseline, Arctic amplification & ENSO-CO2 feedback",
+          "state": "pending",
+          "summary": "Compute block-bootstrap CIs, detrended/first-differenced carbon-cycle feedback (dCO2 vs ONI), Arctic-to-global ratio, and September sea-ice decline."
+        },
+        {
+          "id": "P3_N4_colab_figures_and_teardown",
+          "label": "Render 3 feedback figures, download outputs, and verify 0.00 CU/hr Colab teardown",
+          "state": "pending",
+          "summary": "Generate dark-theme empirical plots and confirm zero residual Colab billing."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Layman-Accessible Synthesis & GitHub Release v3",
+      "nodes": [
+        {
+          "id": "P3_N5_hub_v3_and_github_push",
+          "label": "Build Phase-3 Visual Hub, layman FEEDBACK_LOOPS.md report, 1-to-1 graphs, and push to GitHub",
+          "state": "pending",
+          "summary": "Publish validated feedback-loop analysis with explicit layman distillation declaration and live hash-chained event log."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "P3_N1_pre_run_seal_and_design",
+      "P3_N2_colab_climate_data_ingest"
+    ],
+    [
+      "P3_N2_colab_climate_data_ingest",
+      "P3_N3_colab_feedback_tests"
+    ],
+    [
+      "P3_N3_colab_feedback_tests",
+      "P3_N4_colab_figures_and_teardown"
+    ],
+    [
+      "P3_N4_colab_figures_and_teardown",
+      "P3_N5_hub_v3_and_github_push"
+    ]
+  ]
+}

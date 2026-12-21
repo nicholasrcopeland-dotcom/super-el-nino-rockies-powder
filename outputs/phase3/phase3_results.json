@@ -1,0 +1,67 @@
+{
+  "generated_utc": "2026-12-21T05:30:31.668068+00:00",
+  "elapsed_s": 23.83,
+  "warming_validation": {
+    "gistemp_years": [
+      1880,
+      2025
+    ],
+    "latest_5yr_mean_vs_1880_1900_c": 1.3,
+    "trend_1880_1969_c_per_decade": 0.036,
+    "trend_1880_1969_ci95": [
+      0.026,
+      0.061
+    ],
+    "trend_1970_present_c_per_decade": 0.202,
+    "trend_1970_present_ci95": [
+      0.171,
+      0.219
+    ],
+    "acceleration_ratio_post1970_over_pre1970": 5.54,
+    "co2_1959_ppm": 315.98,
+    "co2_latest_ppm": 427.35,
+    "co2_latest_year": 2025,
+    "ch4_1984_ppb": 1644.8,
+    "ch4_latest_ppb": 1935.9,
+    "rf_plus_oni_r2_pct": 94.11,
+    "first_diff_dT_vs_dONI_r": 0.301,
+    "first_diff_dT_vs_dONI_p": 0.01401,
+    "implied_empirical_gain_over_planck_ratio": 2.38
+  },
+  "arctic_ice_albedo_feedback": {
+    "years": [
+      1979,
+      2025
+    ],
+    "global_trend_1979_c_per_decade": 0.207,
+    "arctic_trend_1979_c_per_decade": 0.673,
+    "arctic_trend_ci95": [
+      0.593,
+      0.812
+    ],
+    "tropics_trend_1979_c_per_decade": 0.154,
+    "arctic_amplification_ratio": 3.26,
+    "sep_ice_trend_mkm2_per_decade": -0.761,
+    "sep_ice_ci95": [
+      -1.012,
+      -0.691
+    ],
+    "sep_ice_first5_mkm2": 7.31,
+    "sep_ice_last5_mkm2": 4.67,
+    "sep_ice_pct_loss": -36.2,
+    "detrended_r_arctic_t_vs_sep_ice": -0.439,
+    "detrended_p_arctic_t_vs_sep_ice": 0.00205
+  },
+  "carbon_cycle_feedback_enso_co2": {
+    "years": [
+      1960,
+      2025
+    ],
+    "n_years": 66,
+    "detrended_r_oni_vs_dco2": 0.072,
+    "detrended_p": 0.5634466,
+    "slope_ppm_yr_per_1c_oni": 0.056,
+    "mean_dco2_anom_el_nino_ppm": -0.061,
+    "mean_dco2_anom_la_nina_ppm": -0.12
+  }
+}

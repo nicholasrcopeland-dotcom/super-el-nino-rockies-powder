@@ -12,15 +12,15 @@ This repository contains the complete, reproducible data, scripts, pre-run and p
 
 ## Interactive Dashboards, Provenance & Graphs
 
-- **Interactive Visual Hub (local or GitHub Pages):** [`outputs/el_nino_rockies_hub.html`](outputs/el_nino_rockies_hub.html)
-- **Full Uncondensed Report:** [`REPORT.md`](REPORT.md)
-- **Pre-Run Graph (before Colab execution):** [`graphs/pre_run_goal.html`](graphs/pre_run_goal.html) · [`graphs/pre_run_goal.json`](graphs/pre_run_goal.json)
-- **Post-Run Graph (after verification & teardown):** [`graphs/post_run_goal.html`](graphs/post_run_goal.html) · [`graphs/post_run_goal.json`](graphs/post_run_goal.json)
-- **Data Provenance Manifest (URLs, 14 SNOTEL triplets, seed & methods):** [`records/DATA_PROVENANCE.md`](records/DATA_PROVENANCE.md)
-- **Graph Provenance & SHA-256 Run Record:** [`records/run_record.json`](records/run_record.json)
-- **Branching & Retries Trace (0 pruned branches; 1 N5 syntax retry):** [`records/branching_and_retries.json`](records/branching_and_retries.json)
-- **Intermediate Colab Execution Log:** [`intermediate/colab_run_log.txt`](intermediate/colab_run_log.txt)
-- **Full Numerical Output Bundle:** [`outputs/colab_results.json`](outputs/colab_results.json)
+- **Plain-English Rockies Report (Phase 1 + 2, layman-distilled):** [`REPORT.md`](REPORT.md)
+- **Plain-English Climate Feedback Loops Report (Phase 3, validating global warming):** [`FEEDBACK_LOOPS.md`](FEEDBACK_LOOPS.md)
+- **Interactive Visual Hubs (GitHub Pages):** [Phase 1 Hub](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/) · [Phase 2 Deep-Dive Hub](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/outputs/phase2_hub.html) · [Phase 3 Climate Feedbacks Hub](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/outputs/phase3_hub.html)
+- **Pre-Run & Post-Run Graphs (Phases 1–3):**
+  - Phase 1: [`pre_run_goal.html`](graphs/pre_run_goal.html) → [`post_run_goal.html`](graphs/post_run_goal.html)
+  - Phase 2: [`phase2_pre_run_goal.html`](graphs/phase2_pre_run_goal.html) → [`phase2_post_run_goal.html`](graphs/phase2_post_run_goal.html)
+  - Phase 3: [`phase3_pre_run_goal.html`](graphs/phase3_pre_run_goal.html) → [`phase3_post_run_goal.html`](graphs/phase3_post_run_goal.html)
+- **Data Provenance & Live Hash-Chained Audit Logs:** [`records/DATA_PROVENANCE.md`](records/DATA_PROVENANCE.md) · [`records/run_record.json`](records/run_record.json) · [`records/phase2_events.jsonl`](records/phase2_events.jsonl) · [`records/phase3_events.jsonl`](records/phase3_events.jsonl)
+- **Intermediate Colab Log:** [`intermediate/colab_run_log.txt`](intermediate/colab_run_log.txt)
 
 ---
 
