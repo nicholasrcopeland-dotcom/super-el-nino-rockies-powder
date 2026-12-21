@@ -1,0 +1,12 @@
+# Pre-Registered Hypotheses & Falsification Protocol (`GOAL-elnino-rockies-deepcut-v2`)
+
+*Sealed BEFORE any primary data ingestion or Colab computation.*
+
+## Pre-Registered Hypotheses
+- **H1 (Continuous Spatial Rockies Dipole Hinge):** Across ALL long-record Rocky Mountain SNOTEL stations (CO, WY, MT, UT, ID, NM; $N \ge 200$ stations, ~10,000+ station-winters), the station-level correlation $r(\text{ONI}_{\text{DJF}}, \text{Peak SWE})$ is a smooth, statistically significant negative function of latitude, crossing zero (`r = 0`) right near the Winter Park–Vail–Breckenridge corridor (`39.4°N–39.9°N`).
+  - *Falsification:* If latitude fails to explain station-level ENSO sensitivity ($p > 0.05$) or if the zero-crossing 95% CI falls completely outside `38°N–42°N`.
+- **H2 (Strict Rolling-Origin Out-of-Sample Predictive Skill):** Predicting Winter Park–Vail–Breckenridge peak SWE for year $t$ using *only* data from years $\le t-1$ (strict expanding-window rolling-origin CV, zero future leakage) will show that ONI alone fails to beat climatology ($R^2_{\text{OOS}} \le 0$), whereas adding autumn-known PDO / multi-index predictors will be tested honestly against both climatology and a 1,000-iteration block-permutation null.
+  - *Falsification:* Any model whose rolling-origin $R^2_{\text{OOS}} \le 0$ or permutation $p > 0.05$ is declared **no verified forecast skill** (never promoted on in-sample $R^2$).
+- **H3 (Deep-Time $\text{CO}_2$ Rate Non-Analog — Primary Ice-Core Data):** Directly computed from the raw 800,000-year Antarctic ice-core composite (Bereiter et al. / NOAA NCEI), the modern 1959–2025 $\text{CO}_2$ rise rate (ppm/century) exceeds the maximum natural rate observed across all 8 glacial–interglacial cycles by $> 10\times$.
+- **H4 (Fossil-Fuel Chemical Fingerprint — Primary $\delta^{13}\text{C}$ Isotope Data):** Directly computed from raw NOAA/Scripps atmospheric $\delta^{13}\text{C}$ measurements, atmospheric $\text{CO}_2$ has become monotonically lighter in $^{13}\text{C}$ (negative trend, $p < 10^{-6}$) as $\text{CO}_2$ rose — ruling out volcanic/mantle degassing (`-5‰`) as the primary source.
+- **H5 (Monthly Lagged ENSO–Carbon-Cycle Feedback):** Resolving Phase 3's calendar-year lag-0 null by using **monthly** Mauna Loa $\text{CO}_2$ 12-month growth rate cross-correlated against monthly ONI across lags `0..12` months: peak positive correlation will emerge at a **4–8 month lag** ($p < 0.001$), empirically verifying the terrestrial biosphere carbon-climate feedback directly from raw monthly data.

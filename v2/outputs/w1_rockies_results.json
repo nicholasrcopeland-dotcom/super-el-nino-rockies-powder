@@ -1,0 +1,104 @@
+{
+  "generated_utc": "2026-12-21T11:17:05.840915+00:00",
+  "elapsed_s": 59.58,
+  "scale_inventory": {
+    "states_covered": [
+      "CO",
+      "WY",
+      "MT",
+      "UT",
+      "ID",
+      "NM"
+    ],
+    "candidate_stations": 378,
+    "valid_long_record_stations": 378,
+    "failed_or_short_stations": 0,
+    "total_daily_sensor_observations": 6077313,
+    "total_station_winters": 16733
+  },
+  "h1_spatial_hinge": {
+    "lat_vs_r_oni_pearson_r": -0.7878,
+    "lat_vs_r_oni_r2_pct": 62.06,
+    "lat_vs_r_oni_p": 3.939515771667133e-81,
+    "zero_crossing_lat_degN": 39.95,
+    "zero_crossing_ci95_degN": [
+      39.61,
+      40.27
+    ],
+    "lat_elev_lon_r2_pct": 62.13,
+    "state_summary": {
+      "CO": {
+        "n_stations": 70,
+        "mean_lat": 39.01,
+        "mean_r_oni": -0.014,
+        "mean_en_minus_ln_pct": -2.6,
+        "wy2026_mean_pct": 49.4
+      },
+      "ID": {
+        "n_stations": 69,
+        "mean_lat": 44.55,
+        "mean_r_oni": -0.245,
+        "mean_en_minus_ln_pct": -15.2,
+        "wy2026_mean_pct": 67.5
+      },
+      "MT": {
+        "n_stations": 80,
+        "mean_lat": 46.45,
+        "mean_r_oni": -0.308,
+        "mean_en_minus_ln_pct": -22.8,
+        "wy2026_mean_pct": 78.6
+      },
+      "NM": {
+        "n_stations": 13,
+        "mean_lat": 35.47,
+        "mean_r_oni": 0.361,
+        "mean_en_minus_ln_pct": 61.0,
+        "wy2026_mean_pct": 33.6
+      },
+      "UT": {
+        "n_stations": 75,
+        "mean_lat": 39.86,
+        "mean_r_oni": 0.021,
+        "mean_en_minus_ln_pct": 5.6,
+        "wy2026_mean_pct": 50.4
+      },
+      "WY": {
+        "n_stations": 71,
+        "mean_lat": 43.27,
+        "mean_r_oni": -0.174,
+        "mean_en_minus_ln_pct": -9.7,
+        "wy2026_mean_pct": 71.9
+      }
+    }
+  },
+  "h2_rolling_origin_oos_cv": {
+    "oni_only": {
+      "n_oos_years": 26,
+      "r2_oos_vs_clim_pct": -1.62,
+      "rmse_model": 21.94,
+      "rmse_clim": 21.77,
+      "block_perm_p": 0.381
+    },
+    "autumn_pdo_only": {
+      "n_oos_years": 26,
+      "r2_oos_vs_clim_pct": 11.21,
+      "rmse_model": 20.51,
+      "rmse_clim": 21.77,
+      "block_perm_p": 0.011
+    },
+    "multiindex_autumn_lead_6feat": {
+      "n_oos_years": 26,
+      "r2_oos_vs_clim_pct": 11.09,
+      "rmse_model": 20.52,
+      "rmse_clim": 21.77,
+      "block_perm_p": 0.025
+    },
+    "multiindex_concurrent_djf_6feat": {
+      "n_oos_years": 26,
+      "r2_oos_vs_clim_pct": 25.47,
+      "rmse_model": 18.79,
+      "rmse_clim": 21.77,
+      "block_perm_p": 0.004
+    }
+  }
+}

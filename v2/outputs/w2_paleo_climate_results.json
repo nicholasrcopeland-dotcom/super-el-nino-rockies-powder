@@ -1,0 +1,164 @@
+{
+  "generated_utc": "2026-12-21T11:17:58.320201+00:00",
+  "elapsed_s": 5.12,
+  "h3_800kyr_icecore_co2": {
+    "source": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2composite.txt",
+    "n_icecore_points": 1901,
+    "preindustrial_min_ppm": 173.71,
+    "preindustrial_max_ppm": 298.6,
+    "max_natural_500yr_rate_ppm_per_century": 4.36,
+    "p999_natural_500yr_rate_ppm_per_century": 3.42,
+    "max_natural_1000yr_rate_ppm_per_century": 4.36,
+    "modern_1959_2025_rate_ppm_per_century": 167.36,
+    "recent_2015_2025_rate_ppm_per_century": 254.23,
+    "modern_over_800kyr_max_ratio": 38.4
+  },
+  "h4_d13c_fossil_fingerprint": {
+    "source": "NOAA GML/INSTAAR Mauna Loa d13C (https://gml.noaa.gov/aftp/data/trace_gases/co2c13/flask/surface/co2c13_mlo_surface-flask_1_sil_month.txt)",
+    "n_months": 289,
+    "year_range": [
+      1990,
+      2014
+    ],
+    "start_12m_mean_permil": -7.844,
+    "end_12m_mean_permil": -8.439,
+    "total_shift_permil": -0.595,
+    "trend_permil_per_decade": -0.2519,
+    "trend_p": 7.788565102456813e-81,
+    "r_co2_vs_d13c": -0.8495,
+    "r_co2_vs_d13c_p": 1.081673228897255e-81
+  },
+  "h5_monthly_lagged_carbon_feedback": {
+    "n_monthly_pairs": 812,
+    "peak_lag": {
+      "lag_months": 8,
+      "n_months": 804,
+      "pearson_r": 0.5182,
+      "p_value": 1.9270057960246328e-56,
+      "slope_ppm_yr_per_1c_oni": 0.402
+    },
+    "lag_0_check": {
+      "lag_months": 0,
+      "n_months": 812,
+      "pearson_r": -0.009,
+      "p_value": 0.7987047977639737,
+      "slope_ppm_yr_per_1c_oni": -0.007
+    },
+    "all_lags_0_to_12": [
+      {
+        "lag_months": 0,
+        "n_months": 812,
+        "pearson_r": -0.009,
+        "p_value": 0.7987047977639737,
+        "slope_ppm_yr_per_1c_oni": -0.007
+      },
+      {
+        "lag_months": 1,
+        "n_months": 811,
+        "pearson_r": 0.0662,
+        "p_value": 0.05968399761105228,
+        "slope_ppm_yr_per_1c_oni": 0.051
+      },
+      {
+        "lag_months": 2,
+        "n_months": 810,
+        "pearson_r": 0.1488,
+        "p_value": 2.1062664644371288e-05,
+        "slope_ppm_yr_per_1c_oni": 0.114
+      },
+      {
+        "lag_months": 3,
+        "n_months": 809,
+        "pearson_r": 0.2322,
+        "p_value": 2.2941644420577633e-11,
+        "slope_ppm_yr_per_1c_oni": 0.179
+      },
+      {
+        "lag_months": 4,
+        "n_months": 808,
+        "pearson_r": 0.3144,
+        "p_value": 5.438348760858879e-20,
+        "slope_ppm_yr_per_1c_oni": 0.243
+      },
+      {
+        "lag_months": 5,
+        "n_months": 807,
+        "pearson_r": 0.3893,
+        "p_value": 1.3181062524971903e-30,
+        "slope_ppm_yr_per_1c_oni": 0.302
+      },
+      {
+        "lag_months": 6,
+        "n_months": 806,
+        "pearson_r": 0.4543,
+        "p_value": 2.695048115647258e-42,
+        "slope_ppm_yr_per_1c_oni": 0.352
+      },
+      {
+        "lag_months": 7,
+        "n_months": 805,
+        "pearson_r": 0.4978,
+        "p_value": 1.2581507288599759e-51,
+        "slope_ppm_yr_per_1c_oni": 0.386
+      },
+      {
+        "lag_months": 8,
+        "n_months": 804,
+        "pearson_r": 0.5182,
+        "p_value": 1.9270057960246328e-56,
+        "slope_ppm_yr_per_1c_oni": 0.402
+      },
+      {
+        "lag_months": 9,
+        "n_months": 803,
+        "pearson_r": 0.5134,
+        "p_value": 3.2506037170275412e-55,
+        "slope_ppm_yr_per_1c_oni": 0.398
+      },
+      {
+        "lag_months": 10,
+        "n_months": 802,
+        "pearson_r": 0.4921,
+        "p_value": 3.936969455012742e-50,
+        "slope_ppm_yr_per_1c_oni": 0.381
+      },
+      {
+        "lag_months": 11,
+        "n_months": 801,
+        "pearson_r": 0.4583,
+        "p_value": 7.501013291907164e-43,
+        "slope_ppm_yr_per_1c_oni": 0.355
+      },
+      {
+        "lag_months": 12,
+        "n_months": 800,
+        "pearson_r": 0.4162,
+        "p_value": 7.45127275007111e-35,
+        "slope_ppm_yr_per_1c_oni": 0.323
+      }
+    ]
+  },
+  "volcanic_cooling_impulse_check": [
+    {
+      "eruption": "Mt. Agung (Mar 1963)",
+      "pre_2yr_mean_c": 0.039,
+      "post_6to30mo_mean_c": -0.121,
+      "delta_mean_c": -0.16,
+      "peak_dip_vs_pre_c": -0.359
+    },
+    {
+      "eruption": "El Chichon (Apr 1982)",
+      "pre_2yr_mean_c": 0.252,
+      "post_6to30mo_mean_c": 0.26,
+      "delta_mean_c": 0.008,
+      "peak_dip_vs_pre_c": -0.232
+    },
+    {
+      "eruption": "Mt. Pinatubo (Jun 1991)",
+      "pre_2yr_mean_c": 0.397,
+      "post_6to30mo_mean_c": 0.232,
+      "delta_mean_c": -0.165,
+      "peak_dip_vs_pre_c": -0.407
+    }
+  ]
+}

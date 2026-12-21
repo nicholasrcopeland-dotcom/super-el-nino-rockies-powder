@@ -1,0 +1,85 @@
+{
+  "id": "GOAL-elnino-rockies-deepcut-v2",
+  "title": "Deep-Cut V2: Full-Basin Rockies SNOTEL (~300 Stations), 800k-Yr Antarctic Ice Cores, d13C Isotopes, Lagged Carbon Feedback & Rolling-Origin Out-of-Sample Inference",
+  "stage": "pre_run",
+  "user_intent": "Portfolio-grade, primary-data-only deep-cut rebuild: ingest ALL long-record Rocky Mountain SNOTEL stations (CO/WY/MT/UT/ID/NM) to fit a continuous latitude x elevation spatial dipole model with rolling-origin out-of-sample cross-validation; ingest raw 800,000-yr Antarctic ice-core CO2, raw Scripps/NOAA d13C carbon isotopes, monthly Mauna Loa CO2 lagged against ONI, NASA GISTEMP v4, and NSIDC sea ice \u2014 executed via parallel Google Colab workers with live timestamped SHA-256 hash-chained records, explicit processing timeline, and independent adversarial verification.",
+  "compute_backend": "Parallel Google Colab VMs (high-RAM / CPU, verified 0.00 CU/hr teardown)",
+  "waves": [
+    {
+      "id": "W0",
+      "label": "Pre-Registration & Cryptographic Pre-Run Seal",
+      "nodes": [
+        {
+          "id": "V2_N0_preregistration_and_seal",
+          "label": "Pre-register hypotheses, falsification criteria & seal pre-run graph before compute",
+          "state": "pending",
+          "summary": "Lock hypotheses H1-H5 and anti-leakage CV rules in preregistration.md and seal seq=1/2 in records/events.jsonl."
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "label": "Parallel Primary-Data Ingestion & Inference on Google Colab (2 Concurrent VMs)",
+      "nodes": [
+        {
+          "id": "V2_N1_colab_full_rockies_basin",
+          "label": "Worker 1: Ingest ALL long-record Rockies SNOTELs (CO/WY/MT/UT/ID/NM) + Spatial Hinge & Rolling-Origin CV",
+          "state": "pending",
+          "summary": "Parallel-fetch ~250-350+ SNOTEL stations (millions of daily rows), fit continuous latitude x elevation ENSO hinge, run expanding-window rolling-origin CV & block-permutation placebo tests."
+        },
+        {
+          "id": "V2_N2_colab_paleo_isotopes_feedbacks",
+          "label": "Worker 2: Ingest 800k-Yr EPICA Ice-Core CO2, d13C Isotopes, Monthly Lagged CO2-ONI, GISTEMP & NSIDC Ice",
+          "state": "pending",
+          "summary": "Primary-data-only validation of deep-time CO2 rate, fossil-fuel d13C Suess fingerprint, exact monthly ENSO-to-CO2 feedback lag, volcanic cooling dips, and Arctic ice-albedo amplification."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Independent Adversarial Verification & Teardown Audit",
+      "nodes": [
+        {
+          "id": "V2_N3_adversarial_audit_subagent",
+          "label": "Independent Research Subagent: Verify hash chain, timeline monotonicity, leakage checks & null-result honesty",
+          "state": "pending",
+          "summary": "Separate read-only auditor verifies every SHA-256 link in events.jsonl, checks Colab 0.00 CU/hr teardown, and audits claims against raw JSON outputs."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Portfolio Hub V2, Processing Timeline & GitHub Republish",
+      "nodes": [
+        {
+          "id": "V2_N4_hub_timeline_and_github_push",
+          "label": "Render Deep-Cut V2 Hub (with wall-clock processing timeline), layman+technical REPORT.md, 1-to-1 graphs & push anew",
+          "state": "pending",
+          "summary": "Publish clean V2 portfolio repo and live GitHub Pages Hub with full timestamped timeline and provenance."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "V2_N0_preregistration_and_seal",
+      "V2_N1_colab_full_rockies_basin"
+    ],
+    [
+      "V2_N0_preregistration_and_seal",
+      "V2_N2_colab_paleo_isotopes_feedbacks"
+    ],
+    [
+      "V2_N1_colab_full_rockies_basin",
+      "V2_N3_adversarial_audit_subagent"
+    ],
+    [
+      "V2_N2_colab_paleo_isotopes_feedbacks",
+      "V2_N3_adversarial_audit_subagent"
+    ],
+    [
+      "V2_N3_adversarial_audit_subagent",
+      "V2_N4_hub_timeline_and_github_push"
+    ]
+  ]
+}

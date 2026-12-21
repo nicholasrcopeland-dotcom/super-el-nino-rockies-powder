@@ -1,0 +1,509 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GOAL-elnino-rockies-deepcut-v2</title><style>:root{
+  --bg:#0f1117;
+  --surface:#181b24;
+  --surface-2:#1f2430;
+  --border:#2d3343;
+  --fg:#e6e9ef;
+  --muted:#9aa3b2;
+  --passed:#2e8b57;
+  --active:#2a6fdb;
+  --failed:#c62828;
+  --blocked:#c77c00;
+  --pending:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 16px 40px;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+#live-root{max-width:1000px;margin:0 auto}
+h1{font-size:17px;margin:0 0 6px;font-weight:600}
+h2{font-size:13px;margin:0 0 8px;font-weight:600}
+.muted{color:var(--muted)}
+.last{padding:8px 10px;margin:6px 0 12px;border:1px solid var(--border);background:var(--surface);border-radius:6px;font-size:12px}
+.problems{padding:8px 10px;margin:0 0 12px;border:1px solid var(--failed);background:rgba(198,40,40,.14);border-radius:6px;font-size:12px}
+.problems ul{margin:4px 0 0;padding-left:18px}
+.wave-tabs{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;gap:6px;padding:8px 0 10px;margin:0 0 12px;background:var(--bg);border-bottom:1px solid var(--border)}
+.tab-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px}
+.filter-label{color:var(--muted);margin-right:2px;font-weight:600}
+.f-pill{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 9px;font:600 11px/1.2 system-ui,Segoe UI,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.f-pill:hover{background:var(--surface-2);color:var(--fg)}
+.f-pill.is-selected{border-color:#60a5fa;background:#1e2638;color:#e2e8f0}
+.f-pill[data-state-filter=failed].has-items{border-color:var(--failed);color:#fca5a5}
+.f-pill[data-state-filter=active].has-items{border-color:var(--active);color:#93c5fd}
+.f-pill[data-state-filter=passed].has-items{border-color:var(--passed);color:#86efac}
+.f-pill[data-state-filter=jev].has-items{border-color:#15803d;color:#86efac}
+.badge-gemini{border-color:#0d9488;color:#5eead4;background:rgba(13,148,136,.18)}
+.f-pill-right{margin-left:auto}
+.wave-tab{appearance:none;border:1px solid var(--border);border-left:5px solid var(--pending);background:var(--surface);color:var(--fg);border-radius:6px;padding:5px 10px;font:600 12px/1.2 system-ui,Segoe UI,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.wave-tab:hover{background:var(--surface-2)}
+.wave-tab.is-selected{outline:2px solid #60a5fa;outline-offset:1px;background:#1e2638}
+.wave-tab[data-wave-state=passed]{border-left-color:var(--passed)}
+.wave-tab[data-wave-state=active]{border-left-color:var(--active)}
+.wave-tab[data-wave-state=failed]{border-left-color:var(--failed)}
+.wave-tab[data-wave-state=blocked]{border-left-color:var(--blocked)}
+.wave-tab[data-wave-state=pending]{border-left-color:var(--pending)}
+.tab-count{font-weight:500;font-size:11px;color:var(--muted)}
+.board{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:740px){.board{grid-template-columns:1fr}}
+.wave-spine{position:sticky;top:86px;display:flex;flex-direction:column;gap:10px;padding-left:14px;border-left:2px solid var(--border)}
+.wave-node{position:relative;appearance:none;width:100%;text-align:left;border:1px solid var(--border);border-left:5px solid var(--pending);border-radius:7px;padding:9px 11px;background:var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:background .15s,border-color .15s,box-shadow .15s,opacity .15s}
+.wave-node::before{content:"";position:absolute;left:-20px;top:16px;width:14px;height:2px;background:var(--border)}
+.wave-node:hover{background:var(--surface-2);border-color:#475569}
+.wave-node.is-selected{border-color:#60a5fa;background:#1b2436;box-shadow:0 0 0 2px rgba(96,165,250,.32)}
+.wave-node.is-selected::after{content:"\25B8";position:absolute;right:-13px;top:12px;color:#60a5fa;font-size:16px;line-height:1}
+.wave-node.is-dimmed{opacity:.42}
+.wave-node[data-wave-state=passed]{border-left-color:var(--passed)}
+.wave-node[data-wave-state=active]{border-left-color:var(--active);animation:pulse 1.4s ease-in-out infinite}
+.wave-node[data-wave-state=failed]{border-left-color:var(--failed);animation:blink 1.1s steps(2,start) infinite}
+.wave-node[data-wave-state=blocked]{border-left-color:var(--blocked)}
+.wave-node-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:600;font-size:13px}
+.wave-node-label{font-size:11px;color:var(--muted);margin-top:2px}
+.wave-prog{height:3px;width:100%;background:var(--surface-2);border-radius:2px;margin-top:6px;overflow:hidden}
+.wave-prog-fill{height:100%;background:var(--passed);transition:width .2s}
+.wave-substeps{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.wave-substep{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.3;color:#cbd5e1;padding:2px 4px;border-radius:4px}
+.wave-substep:hover{background:rgba(96,165,250,.14)}
+.wave-substep.is-filtered-out{display:none}
+.sub-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;margin-top:4px;background:var(--pending)}
+.sub-dot[data-state=passed]{background:var(--passed)}
+.sub-dot[data-state=active]{background:var(--active)}
+.sub-dot[data-state=failed]{background:var(--failed)}
+.sub-dot[data-state=blocked]{background:var(--blocked)}
+.sub-tag{margin-left:auto;font-size:9px;padding:0 4px;border-radius:4px;border:1px solid #15803d;color:#86efac}
+.detail-pane{min-width:0}
+.waves{display:flex;flex-direction:column;gap:14px}
+.wave{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:7px;padding:12px 14px;background:var(--surface)}
+.wave.is-focused{border-color:#60a5fa;box-shadow:0 0 0 1px rgba(96,165,250,.28)}
+.wave.is-hidden{display:none}
+.wave-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.wave-nodes{display:flex;flex-direction:column;gap:10px}
+.track{border:1px dashed #3b4459;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:8px;background:rgba(15,17,23,.35)}
+.track.is-hidden{display:none}
+.track h3{font-size:12px;margin:0 0 2px;color:#93c5fd;font-weight:600}
+.n{border:1px solid var(--border);border-left:5px solid var(--pending);border-radius:6px;padding:8px 11px;font-size:12px;background:var(--surface-2);transition:box-shadow .2s}
+.n.is-filtered-out{display:none}
+.n.is-spotlight{box-shadow:0 0 0 2px #60a5fa}
+.n b{display:block;font-weight:600;margin-bottom:2px}
+.n[data-state=passed]{border-left-color:var(--passed)}
+.n[data-state=active]{border-left-color:var(--active);animation:pulse 1.4s ease-in-out infinite}
+.n[data-state=failed]{border-left-color:var(--failed);animation:blink 1.1s steps(2,start) infinite}
+.n[data-state=blocked]{border-left-color:var(--blocked);opacity:.82}
+.n[data-export=passed] .ex{color:#4ade80}
+.n[data-export=failed] .ex{color:#f87171}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 8px 1px var(--active)}}
+@keyframes blink{50%{background:rgba(198,40,40,.24)}}
+.edges-wrap{margin-top:16px;max-width:980px;border:1px solid var(--border);border-radius:6px;padding:10px 12px;background:var(--surface)}
+ul.edges{margin:4px 0 0;padding-left:18px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+ul.edges li[data-state=failed],ul.edges li[data-state=blocked]{color:#f87171}
+.intent-box{max-width:980px;padding:10px 12px;margin:0 0 12px;border:1px solid #334155;border-left:5px solid var(--active);background:var(--surface);border-radius:6px;font-size:12px}
+.intent-box h2{margin:0 0 4px;font-size:13px;color:#e2e8f0}
+.intent-quote{margin:4px 0 6px;padding:6px 10px;background:var(--surface-2);border-radius:4px;white-space:pre-wrap;color:#f1f5f9}
+.intent-rationale{margin:4px 0 0;color:#cbd5e1}
+.branches{max-width:980px;padding:10px 12px;margin:0 0 12px;border:1px solid #7f1d1d;border-left:5px solid var(--blocked);background:rgba(199,124,0,.09);border-radius:6px;font-size:12px}
+.branch-card{margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-left:4px solid var(--failed);background:var(--surface);border-radius:5px}
+.branch-fail{margin-top:6px;padding:6px 8px;background:rgba(198,40,40,.14);border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:pre-wrap;color:#fecaca;max-height:180px;overflow:auto}
+.badges{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:6px;vertical-align:middle}
+.badge{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid var(--border);background:var(--surface)}
+.badge-preserved{border-color:var(--passed);color:#4ade80;background:rgba(46,139,87,.16)}
+.badge-jev{border-color:#15803d;color:#86efac;background:rgba(21,128,61,.18)}
+.badge-claude{border-color:#1d4ed8;color:#93c5fd;background:rgba(29,78,216,.18)}
+.badge-heavy{border-color:#a16207;color:#fde047;background:rgba(161,98,7,.18)}
+.badge-retry{border-color:var(--blocked);color:#fbbf24;background:rgba(199,124,0,.18)}
+.node-desc{margin:4px 0 2px;color:#dbe4f0}
+.node-intent{margin:2px 0;font-size:11px;color:#93c5fd}
+.node-subtasks{margin:4px 0 2px;padding-left:18px;font-size:11px;color:#cbd5e1}
+.node-fail-box{margin-top:6px;padding:6px 8px;border:1px solid var(--failed);background:rgba(198,40,40,.18);border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:pre-wrap;color:#fecaca;max-height:200px;overflow:auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.top-bar h1{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.top-pills{display:inline-flex;align-items:center;gap:6px;font-size:11px}
+.ep-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid #334155;background:#162033;color:#93c5fd;text-decoration:none;font-weight:600}
+.ep-pill:hover{background:#1e293b;border-color:#60a5fa}
+.topo-wrap{margin:0 0 12px;border:1px solid var(--border);border-radius:8px;background:radial-gradient(circle at 20% 20%,#161c2a,#0f1117 75%);padding:10px 12px;overflow-x:auto}
+.topo-svg{display:block;width:100%;height:auto;min-height:92px}
+.topo-edge{fill:none;stroke:#3b465c;stroke-width:1.6}
+.topo-edge.is-passed{stroke:#2e8b57;stroke-opacity:.85}
+.topo-edge.is-active{stroke:#60a5fa;stroke-width:2;stroke-dasharray:6 4;animation:flowdash 1.2s linear infinite}
+.topo-edge.is-failed{stroke:#ef4444;stroke-width:2}
+.topo-edge.is-loop{stroke:#f59e0b;stroke-width:1.8;stroke-dasharray:5 3;stroke-opacity:.92}
+.topo-edge.is-loop.is-active{stroke:#fbbf24;stroke-width:2.1;animation:flowdash 1.2s linear infinite}
+.topo-loop-pill{fill:#261d0e;stroke:#f59e0b;stroke-width:1;rx:8}
+.topo-loop-txt{fill:#fbbf24;font:700 9.5px/1 system-ui,Segoe UI,sans-serif}
+@keyframes flowdash{to{stroke-dashoffset:-20}}
+.topo-node{cursor:pointer}
+.topo-node rect{fill:#181e2c;stroke:#3b465c;stroke-width:1.5;rx:8}
+.topo-node[data-state=passed] rect{stroke:#2e8b57;fill:rgba(46,139,87,.14)}
+.topo-node[data-state=active] rect{stroke:#60a5fa;fill:rgba(42,111,219,.20)}
+.topo-node[data-state=failed] rect{stroke:#ef4444;fill:rgba(198,40,40,.20)}
+.topo-node text{fill:#e6e9ef;font:600 11px/1.2 system-ui,Segoe UI,sans-serif}
+.topo-node .topo-sub{fill:#9aa3b2;font:500 9.5px/1.2 system-ui,Segoe UI,sans-serif}
+.n-head{display:flex;align-items:center;gap:7px}
+.n-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--pending)}
+.n[data-state=passed] .n-dot{background:var(--passed)}
+.n[data-state=active] .n-dot{background:#60a5fa;box-shadow:0 0 8px #60a5fa}
+.n[data-state=failed] .n-dot{background:var(--failed)}
+.n[data-state=blocked] .n-dot{background:var(--blocked)}
+.n-chip-title{font-weight:600;color:var(--fg);font-size:12.5px}
+.n-chip-meta{margin-left:auto;font-size:10.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.node-more{margin-top:5px;font-size:11px;color:var(--muted)}
+.node-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;color:#93c5fd;font-size:10.5px;user-select:none}
+.node-more summary::-webkit-details-marker{display:none}
+.node-more-body{margin-top:5px;padding-top:5px;border-top:1px dashed var(--border);color:#cbd5e1}
+.alert-failing-retrying{padding:10px 12px;margin:0 0 12px;border:2px solid var(--failed);border-left:6px solid var(--failed);background:rgba(198,40,40,.18);border-radius:7px;font-size:12px}
+.alert-failing-retrying[data-severity=retrying]{border-color:var(--blocked);border-left-color:#f59e0b;background:rgba(245,158,11,.14)}
+.alert-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.alert-title{font-weight:700;font-size:13px;color:#fecaca}
+.alert-failing-retrying[data-severity=retrying] .alert-title{color:#fde68a}
+.alert-summary{font-size:11px;color:#fcd34d;font-weight:600}
+.alert-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.alert-item{padding:7px 9px;border:1px solid rgba(239,68,68,.45);border-left:4px solid var(--failed);border-radius:5px;background:rgba(15,17,23,.62)}
+.alert-item[data-state=active],.alert-item[data-state=blocked],.alert-item[data-state=pending],.alert-item[data-state=passed]{border-color:rgba(245,158,11,.5);border-left-color:#f59e0b}
+.alert-item-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.alert-node-label{font-weight:600;color:#f8fafc}
+.alert-reason{margin-top:4px;padding:5px 7px;border-radius:4px;background:rgba(198,40,40,.16);font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#fecaca;white-space:pre-wrap;word-break:break-word}
+.live-progress{padding:9px 12px;margin:0 0 12px;border:1px solid #334155;border-left:5px solid var(--active);background:var(--surface);border-radius:7px;font-size:12px}
+.live-prog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.live-prog-title{font-weight:600;color:#e2e8f0}
+.live-prog-meta{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live-prog-bar{height:5px;width:100%;background:var(--surface-2);border-radius:999px;margin:7px 0;overflow:hidden}
+.live-prog-fill{height:100%;background:var(--passed);transition:width .2s}
+.live-active-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.live-active-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;border:1px solid rgba(96,165,250,.55);background:rgba(42,111,219,.18);color:#dbeafe;font-size:11px}
+.badge-fail{border-color:#ef4444;color:#fecaca;background:rgba(198,40,40,.32)}
+.badge-active{border-color:#60a5fa;color:#bfdbfe;background:rgba(42,111,219,.24)}
+.node-active-sub{margin:4px 0 2px;font-size:11px;color:#93c5fd;font-weight:600}
+.node-retry-box{margin-top:6px;padding:6px 8px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:pre-wrap;color:#fde68a;max-height:200px;overflow:auto}
+.wave-node[data-has-retries="1"]:not([data-wave-state=failed]){border-color:#f59e0b;box-shadow:0 0 0 1px rgba(245,158,11,.35)}
+.wave-substep.is-failed{background:rgba(198,40,40,.18);color:#fecaca}
+.wave-substep.is-retrying:not(.is-failed){background:rgba(245,158,11,.14);color:#fde68a}
+.wave-substep.is-active{background:rgba(42,111,219,.18);color:#dbeafe}
+.sub-badge-fail{margin-left:auto;font-size:9px;font-weight:700;padding:0 4px;border-radius:4px;border:1px solid #ef4444;color:#fecaca;background:rgba(198,40,40,.32)}
+.sub-badge-retry{margin-left:auto;font-size:9px;font-weight:700;padding:0 4px;border-radius:4px;border:1px solid #f59e0b;color:#fde68a;background:rgba(245,158,11,.22)}
+.sub-badge-active{margin-left:auto;font-size:9px;font-weight:700;padding:0 4px;border-radius:4px;border:1px solid #60a5fa;color:#bfdbfe;background:rgba(42,111,219,.24)}
+.topo-node[data-attention="1"]:not([data-state=failed]) rect{stroke:#f59e0b;fill:rgba(245,158,11,.18);stroke-width:2}
+.topo-node[data-state=failed] rect{stroke:#ef4444;fill:rgba(198,40,40,.24);stroke-width:2}
+.topo-badge-fail{fill:#fca5a5;font:700 9px/1 system-ui,Segoe UI,sans-serif}
+.topo-badge-retry{fill:#fbbf24;font:700 9px/1 system-ui,Segoe UI,sans-serif}
+.topo-badge-active{fill:#93c5fd;font:700 9px/1 system-ui,Segoe UI,sans-serif}
+.wave-subdivisions{margin-top:8px;padding-left:12px;border-left:2px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.wave-subdivision{border:1px solid var(--border);border-left:4px solid var(--pending);border-radius:6px;padding:7px 10px;background:rgba(15,17,23,.28)}
+.wave-subdivision[data-wave-state=passed]{border-left-color:var(--passed)}
+.wave-subdivision[data-wave-state=active]{border-left-color:var(--active)}
+.wave-subdivision[data-wave-state=failed]{border-left-color:var(--failed)}
+.wave-subdivision[data-wave-state=blocked]{border-left-color:var(--blocked)}
+.wave-subdivision-summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:600;color:var(--fg);user-select:none}
+.wave-subdivision-body{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.wave-spine-subwaves{margin:6px 0 0 10px;padding-left:8px;border-left:1px dashed var(--border);display:flex;flex-direction:column;gap:4px}
+.wave-spine-subwave{font-size:11px;color:var(--muted)}
+.pruned-tributaries{margin-top:8px;border:1px dashed var(--border);border-left:4px solid var(--blocked);border-radius:6px;padding:7px 10px;background:rgba(15,17,23,.42)}
+.pruned-tributaries-summary{cursor:pointer;font-weight:600;color:#fde68a;font-size:12px;user-select:none}
+.pruned-tributaries-list{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.pruned-tributary{margin-top:0}</style></head><body><div id="live-root" data-seq="1"><div class="top-bar"><h1>Deep-Cut V2: Full-Basin Rockies SNOTEL (~300 Stations), 800k-Yr Antarctic Ice Cores, d13C Isotopes, Lagged Car</h1><span class="top-pills"><span class="badge">GOAL-elnino-rockies-deepcut-v2 &middot; 0/0 &middot; running</span><a class="ep-pill" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">EdgePanel Intent &nearr;</a></span></div><div class="live-progress" data-live-progress="1" data-overall-state="pending"><div class="live-prog-head"><span class="live-prog-title">Live Progression &middot; 0/0 nodes passed (0 waves)</span><span class="live-prog-meta"><span>active: 0</span><span>failed: 0</span><span>retrying: 0</span></span></div><div class="live-prog-bar"><div class="live-prog-fill" style="width:0%"></div></div><div class="muted">No active node &middot; state: pending</div></div><div class="last" data-seq="1">last event #1: none &middot;  &middot; <span class="muted"></span><br><span class="muted"></span></div><nav class="wave-tabs" role="tablist" aria-label="Wave filter"><div class="tab-row"><button type="button" class="wave-tab is-selected" role="tab" aria-selected="true" data-wave-tab="all" data-wave-state="pending">All <span class="tab-count">0/0</span></button></div><div class="filter-row" aria-label="State and backend filter"><span class="filter-label">Filter:</span><button type="button" class="f-pill is-selected" data-state-filter="all" aria-pressed="true">All states <span class="tab-count">0</span></button><button type="button" class="f-pill" data-state-filter="failed" aria-pressed="false">Failed <span class="tab-count">0</span></button><button type="button" class="f-pill" data-state-filter="active" aria-pressed="false">Active <span class="tab-count">0</span></button><button type="button" class="f-pill" data-state-filter="passed" aria-pressed="false">Passed <span class="tab-count">0</span></button><button type="button" class="f-pill" data-state-filter="pending" aria-pressed="false">Pending <span class="tab-count">0</span></button><button type="button" class="f-pill f-pill-right" id="toggle-all-details">Expand details</button></div></nav><div class="board"><aside class="wave-spine" aria-label="Wave timeline"></aside><div class="detail-pane"><div class="waves"></div></div></div><div class="edges-wrap"><h2>Edges</h2><ul class="edges"></ul></div></div><script>(function(){
+  var _SCOPE = (window.location.pathname || "live");
+  var TAB_KEY = "spec32_live_active_wave::" + _SCOPE;
+  var FLT_KEY = "spec32_live_state_filter::" + _SCOPE;
+  var OPEN_KEY = "spec32_live_open_details::" + _SCOPE;
+  var SX_KEY = "spec32_live_scroll_x";
+  var SY_KEY = "spec32_live_scroll_y";
+
+  function _readNameStore(){
+    try {
+      var raw = window.name || "";
+      if (raw.indexOf("__SPEC32_LIVE__:") === 0) {
+        return JSON.parse(raw.slice(16)) || {};
+      }
+    } catch(e) {}
+    return {};
+  }
+  function _writeNameStore(obj){
+    try { window.name = "__SPEC32_LIVE__:" + JSON.stringify(obj); } catch(e) {}
+  }
+
+  function safeGet(k){
+    try {
+      var v = window.sessionStorage.getItem(k);
+      if (v !== null) return v;
+    } catch(e) {}
+    var ns = _readNameStore();
+    return Object.prototype.hasOwnProperty.call(ns, k) ? ns[k] : null;
+  }
+  function safeSet(k, v){
+    var s = String(v);
+    try { window.sessionStorage.setItem(k, s); } catch(e) {}
+    var ns = _readNameStore();
+    ns[k] = s;
+    _writeNameStore(ns);
+  }
+
+  function loadOpenDetails(){
+    try {
+      var raw = safeGet(OPEN_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : {};
+    } catch(e) { return {}; }
+  }
+  function saveOpenDetails(map){
+    try { safeSet(OPEN_KEY, JSON.stringify(map || {})); } catch(e) {}
+  }
+  function saveOpenDetailsFromDom(){
+    var map = loadOpenDetails();
+    document.querySelectorAll("details[data-details-key]").forEach(function(d){
+      var k = d.getAttribute("data-details-key");
+      if (!k) return;
+      if (d.open) map[k] = 1;
+      else delete map[k];
+    });
+    saveOpenDetails(map);
+  }
+  function syncToggleAllLabel(){
+    var expBtn = document.getElementById("toggle-all-details");
+    if (!expBtn) return;
+    var dets = document.querySelectorAll("details[data-details-key]");
+    var anyClosed = false;
+    dets.forEach(function(d){ if (!d.open) anyClosed = true; });
+    expBtn.textContent = (dets.length > 0 && !anyClosed) ? "Collapse details" : "Expand details";
+  }
+  function restoreOpenDetails(){
+    var map = loadOpenDetails();
+    document.querySelectorAll("details[data-details-key]").forEach(function(d){
+      var k = d.getAttribute("data-details-key");
+      if (k && map[k]) d.open = true;
+    });
+    syncToggleAllLabel();
+  }
+  function bindDetailsPersistence(){
+    document.querySelectorAll("details[data-details-key]").forEach(function(d){
+      if (d.__liveDetailsBound) return;
+      d.__liveDetailsBound = true;
+      d.addEventListener("toggle", function(){
+        var k = d.getAttribute("data-details-key");
+        if (!k) return;
+        var map = loadOpenDetails();
+        if (d.open) map[k] = 1;
+        else delete map[k];
+        saveOpenDetails(map);
+        syncToggleAllLabel();
+      });
+    });
+  }
+
+  function saveScroll(){
+    safeSet(SX_KEY, window.scrollX || 0);
+    safeSet(SY_KEY, window.scrollY || 0);
+  }
+  function restoreScroll(){
+    var sx = parseInt(safeGet(SX_KEY) || "0", 10);
+    var sy = parseInt(safeGet(SY_KEY) || "0", 10);
+    if (!isNaN(sx) && !isNaN(sy)) {
+      window.scrollTo(sx, sy);
+    }
+  }
+
+  function applyWaveFilter(waveId){
+    var target = waveId || "all";
+    var tabs = document.querySelectorAll("[data-wave-tab]");
+    var cards = document.querySelectorAll("[data-wave-card]");
+    var matched = false;
+    tabs.forEach(function(btn){
+      var isSel = btn.getAttribute("data-wave-tab") === target;
+      if (isSel) matched = true;
+      btn.classList.toggle("is-selected", isSel);
+      btn.setAttribute("aria-selected", isSel ? "true" : "false");
+    });
+    if (!matched && target !== "all") {
+      target = "all";
+      tabs.forEach(function(btn){
+        var isSel = btn.getAttribute("data-wave-tab") === "all";
+        btn.classList.toggle("is-selected", isSel);
+        btn.setAttribute("aria-selected", isSel ? "true" : "false");
+      });
+    }
+    cards.forEach(function(card){
+      var isSel = card.getAttribute("data-wave-card") === target;
+      card.classList.toggle("is-selected", isSel);
+      card.setAttribute("aria-selected", isSel ? "true" : "false");
+    });
+    document.querySelectorAll("section.wave[data-wave]").forEach(function(sec){
+      var wid = sec.getAttribute("data-wave");
+      var show = (target === "all") || (wid === target);
+      sec.classList.toggle("is-hidden", !show);
+      sec.classList.toggle("is-focused", target !== "all" && wid === target);
+    });
+    safeSet(TAB_KEY, target);
+  }
+
+  function nodeMatchesFilter(el, flt){
+    if (!flt || flt === "all") return true;
+    if (flt === "jev") return el.getAttribute("data-backend") === "jev";
+    if (flt === "preserved") return el.getAttribute("data-preserved") === "1";
+    return el.getAttribute("data-state") === flt;
+  }
+
+  function applyStateFilter(flt){
+    var target = flt || "all";
+    document.querySelectorAll("[data-state-filter]").forEach(function(btn){
+      var isSel = btn.getAttribute("data-state-filter") === target;
+      btn.classList.toggle("is-selected", isSel);
+      btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+    });
+    document.querySelectorAll(".n[data-node]").forEach(function(el){
+      el.classList.toggle("is-filtered-out", !nodeMatchesFilter(el, target));
+    });
+    document.querySelectorAll(".track").forEach(function(tr){
+      var visible = tr.querySelectorAll(".n[data-node]:not(.is-filtered-out)").length;
+      tr.classList.toggle("is-hidden", visible === 0);
+    });
+    document.querySelectorAll(".wave-node[data-wave-card]").forEach(function(card){
+      var subs = card.querySelectorAll(".wave-substep");
+      var anyMatch = subs.length === 0;
+      subs.forEach(function(li){
+        var ok = nodeMatchesFilter(li, target);
+        li.classList.toggle("is-filtered-out", !ok);
+        if (ok) anyMatch = true;
+      });
+      card.classList.toggle("is-dimmed", target !== "all" && !anyMatch);
+    });
+    safeSet(FLT_KEY, target);
+  }
+
+  function bindTabs(){
+    document.querySelectorAll("[data-wave-tab]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        applyWaveFilter(btn.getAttribute("data-wave-tab"));
+      });
+    });
+    document.querySelectorAll("[data-wave-card]").forEach(function(card){
+      card.addEventListener("click", function(ev){
+        var sub = ev.target && ev.target.closest ? ev.target.closest(".wave-substep[data-jump-node]") : null;
+        var wid = card.getAttribute("data-wave-card");
+        if (sub) {
+          applyWaveFilter(wid);
+          var nid = sub.getAttribute("data-jump-node");
+          var targetEl = document.querySelector('.n[data-node="' + nid + '"]');
+          if (targetEl) {
+            document.querySelectorAll(".n.is-spotlight").forEach(function(x){ x.classList.remove("is-spotlight"); });
+            targetEl.classList.add("is-spotlight");
+            targetEl.scrollIntoView({behavior: "smooth", block: "nearest"});
+          }
+          return;
+        }
+        var cur = safeGet(TAB_KEY) || "all";
+        applyWaveFilter((wid !== "all" && cur === wid) ? "all" : wid);
+      });
+    });
+    document.querySelectorAll("[data-state-filter]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var f = btn.getAttribute("data-state-filter");
+        applyStateFilter(f);
+        if (f !== "all") applyWaveFilter("all");
+      });
+    });
+    var expBtn = document.getElementById("toggle-all-details");
+    if (expBtn) {
+      expBtn.addEventListener("click", function(){
+        var dets = document.querySelectorAll("details");
+        var anyClosed = false;
+        dets.forEach(function(d){ if (!d.open) anyClosed = true; });
+        dets.forEach(function(d){ d.open = anyClosed; });
+        saveOpenDetailsFromDom();
+        expBtn.textContent = anyClosed ? "Collapse details" : "Expand details";
+      });
+    }
+    bindDetailsPersistence();
+  }
+
+  function defaultWave(){
+    var saved = safeGet(TAB_KEY);
+    if (saved) return saved;
+    var cards = document.querySelectorAll("[data-wave-card]");
+    if (cards.length >= 2) {
+      for (var i = 0; i < cards.length; i++) {
+        var st = cards[i].getAttribute("data-wave-state");
+        var wid = cards[i].getAttribute("data-wave-card");
+        if (wid !== "all" && (st === "failed" || st === "active")) return wid;
+      }
+      var first = cards[0].getAttribute("data-wave-card");
+      if (first && first !== "all") return first;
+    }
+    return "all";
+  }
+
+  function initView(){
+    bindTabs();
+    applyWaveFilter(defaultWave());
+    applyStateFilter(safeGet(FLT_KEY) || "all");
+    restoreOpenDetails();
+    restoreScroll();
+  }
+
+  window.addEventListener("scroll", saveScroll, {passive: true});
+  window.addEventListener("beforeunload", function(){ saveScroll(); saveOpenDetailsFromDom(); });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initView);
+  } else {
+    initView();
+  }
+
+  setInterval(function(){
+    var root = document.getElementById("live-root");
+    if (!root) return;
+    var sx = window.scrollX || 0;
+    var sy = window.scrollY || 0;
+    saveScroll();
+    saveOpenDetailsFromDom();
+    var url = window.location.href.split("#")[0];
+    fetch(url, {cache: "no-store"}).then(function(resp){
+      if (!resp.ok) throw new Error("status " + resp.status);
+      return resp.text();
+    }).then(function(txt){
+      var doc = new DOMParser().parseFromString(txt, "text/html");
+      var nextRoot = doc.getElementById("live-root");
+      if (!nextRoot) return;
+      if (nextRoot.getAttribute("data-seq") !== root.getAttribute("data-seq") || nextRoot.innerHTML !== root.innerHTML) {
+        root.setAttribute("data-seq", nextRoot.getAttribute("data-seq") || "0");
+        root.innerHTML = nextRoot.innerHTML;
+        bindTabs();
+        applyWaveFilter(safeGet(TAB_KEY) || defaultWave());
+        applyStateFilter(safeGet(FLT_KEY) || "all");
+        restoreOpenDetails();
+        window.scrollTo(sx, sy);
+      }
+    }).catch(function(){
+      saveScroll();
+      saveOpenDetailsFromDom();
+      if (window.location.protocol === "file:") {
+        var prev = document.getElementById("__live_probe");
+        if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+        var sc = document.createElement("script");
+        sc.id = "__live_probe";
+        sc.src = "live_state.js?t=" + Date.now();
+        sc.onload = function(){
+          var st = window.__LIVE_STATE;
+          if (!st) return;
+          if (window.__LIVE_BASE_TS === undefined && st.ts !== undefined) {
+            window.__LIVE_BASE_TS = st.ts;
+          }
+          if (window.__LIVE_BASE_ACTIVE === undefined) {
+            var domAct = Array.prototype.map.call(
+              document.querySelectorAll('.n[data-node][data-state="active"]'),
+              function(el){ return el.getAttribute("data-node"); }
+            ).sort();
+            window.__LIVE_BASE_ACTIVE = JSON.stringify(domAct);
+          }
+          var curActKey = JSON.stringify(Array.isArray(st.active) ? st.active.slice().sort() : []);
+          if (st.ev === "heartbeat" && curActKey === window.__LIVE_BASE_ACTIVE) {
+            if (st.seq !== undefined) root.setAttribute("data-seq", String(st.seq));
+            if (st.ts !== undefined) window.__LIVE_BASE_TS = st.ts;
+            return;
+          }
+          if (curActKey !== window.__LIVE_BASE_ACTIVE
+              || String(st.seq) !== String(root.getAttribute("data-seq"))
+              || (st.ts !== undefined && window.__LIVE_BASE_TS !== undefined && st.ts !== window.__LIVE_BASE_TS)) {
+            saveOpenDetailsFromDom();
+            window.location.reload();
+          }
+        };
+        document.head.appendChild(sc);
+      }
+    });
+  }, 3000);
+})();</script></body></html>
