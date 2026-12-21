@@ -1,0 +1,61 @@
+{
+  "schema": "graph-branching-and-retries/1",
+  "goal_id": "GOAL-elnino-rockies-demo-001",
+  "summary": "All data acquisition, statistical modeling, sensitivity auditing, and figure rendering nodes (N1-N4) passed on the first attempt with zero pruned branches. One local syntax retry occurred in N5 (Hub HTML builder) and one shell syntax correction occurred during GitHub export; both are transparently logged below.",
+  "pruned_branches": [],
+  "node_attempts": [
+    {
+      "node_id": "N1_scope_and_current_enso",
+      "attempts": 1,
+      "status": "passed",
+      "notes": "Dec 10, 2026 NOAA CPC ENSO Diagnostic Discussion, RONI methodology, and 14 NRCS SNOTEL station triplets verified on first pass."
+    },
+    {
+      "node_id": "N2_colab_public_data_ingest",
+      "attempts": 1,
+      "status": "passed",
+      "notes": "Remote Colab VM fetched 922 NOAA ONI rows, 539 ERSSTv5 rows, and 14/14 SNOTEL stations on first pass (zero failed stations)."
+    },
+    {
+      "node_id": "N3_colab_empirical_analysis",
+      "attempts": 1,
+      "status": "passed",
+      "notes": "10,000-iteration bootstrap/permutation tests, WY2026 anti-bias check, Rockies ENSO dipole, and whiplash transition matrix completed on first pass."
+    },
+    {
+      "node_id": "N4_colab_sensitivity_and_teardown",
+      "attempts": 1,
+      "status": "passed",
+      "notes": "Leave-one-event-out and leave-one-station-out checks completed; 4 PNGs and colab_results.json downloaded; Colab VM terminated and verified at 0.00 CU/hr, 0 active assignments."
+    },
+    {
+      "node_id": "N5_report_and_visual_hub",
+      "attempts": 2,
+      "status": "passed",
+      "retry_log": [
+        {
+          "attempt": 1,
+          "outcome": "failed",
+          "error": "SyntaxError: unexpected character after line continuation character in build_hub_and_graph.py line 61 (backslash-escaped quote inside f-string expression under Python 3.11).",
+          "resolution": "Replaced inline f-string conditional with _fmt_opt() helper function; re-ran cleanly on attempt 2."
+        },
+        {
+          "attempt": 2,
+          "outcome": "passed",
+          "outputs": [
+            "graphs/post_run_goal.html",
+            "outputs/el_nino_rockies_hub.html"
+          ]
+        }
+      ]
+    }
+  ],
+  "export_notes": [
+    {
+      "step": "github_publish",
+      "attempts": 2,
+      "attempt_1_error": "Windows PowerShell 5.1 parser rejected bash-style '|| true' separator on the optional GitHub Pages API call.",
+      "attempt_2_outcome": "Passed cleanly; pushed main and enabled GitHub Pages (status: built)."
+    }
+  ]
+}

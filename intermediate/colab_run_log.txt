@@ -1,0 +1,29 @@
+[colab] Creating session 'elnino_demo'...
+[colab] Session READY (elnino_demo). Executing colab_research_worker.py...
+[1/5] Fetching NOAA CPC ONI & ERSSTv5 SST indices...
+  ONI rows=922, winter WYs=1950..2026 (n=77)
+  ERSSTv5 rows=539 (1982..2026)
+[2/5] Fetching USDA NRCS SNOTEL daily data (1981-2026)...
+  OK 335:CO:SNTL (Berthoud Summit): 46 WYs (1981..2026)
+  OK 842:CO:SNTL (Vail Mountain): 46 WYs (1981..2026)
+  OK 415:CO:SNTL (Copper Mountain): 46 WYs (1981..2026)
+  OK 531:CO:SNTL (Hoosier Pass): 46 WYs (1981..2026)
+  OK 485:CO:SNTL (Fremont Pass): 46 WYs (1981..2026)
+  OK 505:CO:SNTL (Grizzly Peak): 46 WYs (1981..2026)
+  OK 564:CO:SNTL (Lake Eldora): 46 WYs (1981..2026)
+  OK 538:CO:SNTL (Independence Pass): 46 WYs (1981..2026)
+  OK 874:CO:SNTL (Wolf Creek Summit): 40 WYs (1987..2026)
+  OK 713:CO:SNTL (Red Mountain Pass): 46 WYs (1981..2026)
+  OK 744:NM:SNTL (Red River Pass #2): 46 WYs (1981..2026)
+  OK 754:MT:SNTL (Shower Falls): 46 WYs (1981..2026)
+  OK 664:MT:SNTL (Noisy Basin): 46 WYs (1981..2026)
+  OK 822:WY:SNTL (Togwotee Pass): 46 WYs (1981..2026)
+[3/5] Computing regional aggregates, WY2026 anti-bias verification, ENSO dipole & whiplash...
+[4/5] Running N4 leave-one-out & station-exclusion sensitivity audits...
+[5/5] Rendering 4 publication-grade figures...
+DONE in 77.02s. Wrote /content/elnino_demo_out/colab_results.json + 4 PNGs.
+[colab] Downloaded colab_results.json, fig1_oni_super_elnino.png, fig2_wy2026_verification.png, fig3_enso_dipole_and_powder.png, fig4_whiplash_and_sensitivity.png
+[colab] Stopping session 'elnino_demo'...
+[colab] Session terminated.
+Usage rate: 0.00/hr
+Active assignments: 0

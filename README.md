@@ -10,12 +10,16 @@ This repository contains the complete, reproducible data, scripts, pre-run and p
 
 ---
 
-## Interactive Dashboards & Graphs
+## Interactive Dashboards, Provenance & Graphs
 
 - **Interactive Visual Hub (local or GitHub Pages):** [`outputs/el_nino_rockies_hub.html`](outputs/el_nino_rockies_hub.html)
+- **Full Uncondensed Report:** [`REPORT.md`](REPORT.md)
 - **Pre-Run Graph (before Colab execution):** [`graphs/pre_run_goal.html`](graphs/pre_run_goal.html) · [`graphs/pre_run_goal.json`](graphs/pre_run_goal.json)
 - **Post-Run Graph (after verification & teardown):** [`graphs/post_run_goal.html`](graphs/post_run_goal.html) · [`graphs/post_run_goal.json`](graphs/post_run_goal.json)
+- **Data Provenance Manifest (URLs, 14 SNOTEL triplets, seed & methods):** [`records/DATA_PROVENANCE.md`](records/DATA_PROVENANCE.md)
 - **Graph Provenance & SHA-256 Run Record:** [`records/run_record.json`](records/run_record.json)
+- **Branching & Retries Trace (0 pruned branches; 1 N5 syntax retry):** [`records/branching_and_retries.json`](records/branching_and_retries.json)
+- **Intermediate Colab Execution Log:** [`intermediate/colab_run_log.txt`](intermediate/colab_run_log.txt)
 - **Full Numerical Output Bundle:** [`outputs/colab_results.json`](outputs/colab_results.json)
 
 ---
