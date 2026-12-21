@@ -1,0 +1,76 @@
+{
+  "id": "GOAL-elnino-rockies-demo-002",
+  "parent_goal_id": "GOAL-elnino-rockies-demo-001",
+  "title": "Phase 2 Expansion: 90-Year Snow Courses, Multi-Index Teleconnections (PDO/PNA/AO/QBO/EP-CP), Micro-Geography & LOOCV Epistemic Audit",
+  "stage": "post_run",
+  "user_intent": "Expand Phase 1 on-graph via Google Colab to test whether (A) extending Colorado Rockies snowpack back to 1936 via NRCS Manual Snow Courses, (B) conditioning on interconnected oceanic/atmospheric regimes (EP vs CP El Nino, PDO, PNA, AO, NAO, QBO) with strict out-of-sample LOOCV anti-overfitting guards, (C) splitting Winter Park vs Vail vs Breckenridge micro-geography and mid-winter vs spring timing, and (D) empirically testing the ERSSTv5 cold-tongue gradient + NMME/paleo context yields a sharper yet epistemically honest conclusion.",
+  "compute_backend": "Google Colab (remote ephemeral VM \u2014 verified 0.00 CU spent, 0.00 CU/hr post-teardown)",
+  "waves": [
+    {
+      "id": "W1",
+      "label": "Phase-2 Data Acquisition (90-Yr Snow Courses + NOAA PSL Multi-Index + ERSSTv5 Gradient)",
+      "nodes": [
+        {
+          "id": "P2_N1_nmme_and_paleo_context",
+          "label": "Ground Dec 2026 NOAA NMME Colorado outlook & coral paleo ENSO baseline",
+          "state": "passed",
+          "summary": "Anchored dynamical NMME JFM 2027 Colorado context and multi-millennial coral ENSO variance literature."
+        },
+        {
+          "id": "P2_N2_colab_90yr_and_multiindex_ingest",
+          "label": "Fetch 1936-2026 NRCS Manual Snow Courses & NOAA PSL PDO/PNA/AO/NAO/QBO indices on Colab",
+          "state": "passed",
+          "summary": "Fetched 9 manual snow courses (1936-2026, up to 91 yrs), 5 NOAA PSL indices (PDO/PNA/AO/NAO/QBO, 1948-2026), and 8 SNOTELs on Colab (after 3 live-logged pruned schema/HTTP branches)."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Physical Decomposition, Lead vs Concurrent Skill & Anti-Overfitting Audit (Colab)",
+      "nodes": [
+        {
+          "id": "P2_N3_colab_multiindex_and_loocv",
+          "label": "Run EP/CP decomposition, concurrent vs pre-season LOOCV/Ridge models, and 90-yr El Nino check",
+          "state": "passed",
+          "summary": "77-yr ONI r=+0.03 (R^2=0.09%). PDO beats ONI 400x (r=+0.35, p=0.018; spring gain r=+0.42, p=0.003). EP-index drives spring surge (r=+0.29, p=0.057). Strict LOOCV catches autumn 6-index overfitting (-1.54% CV vs 21.1% in-sample) while confirming real concurrent DJF skill (+6.69% LOOCV, p=0.021)."
+        },
+        {
+          "id": "P2_N4_colab_microgeo_and_coldtongue",
+          "label": "Test Winter Park vs Vail vs Breck micro-geography, spring surge, and ERSSTv5 cold-tongue trend",
+          "state": "passed",
+          "summary": "All 4 resorts show strong El Nino Mar-Apr surge (Winter Park +5.7\", Vail +5.4\", Breck +4.1\", Copper +3.6\"). ERSSTv5 Nino4-Nino3 gradient trended +0.083C/decade (p=0.24). Colab torn down cleanly: 0.00 CU/hr."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Epistemic Synthesis & GitHub Release v2",
+      "nodes": [
+        {
+          "id": "P2_N5_hub_v2_and_github_push",
+          "label": "Render Phase-2 pre/post graphs, interactive Hub v2, provenance manifest, and push to GitHub",
+          "state": "passed",
+          "summary": "Built Phase-2 Hub, 1-to-1 pre/post graphs, copied live hash-chained events.jsonl (seq 1..12), and pushed to GitHub."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "P2_N1_nmme_and_paleo_context",
+      "P2_N2_colab_90yr_and_multiindex_ingest"
+    ],
+    [
+      "P2_N2_colab_90yr_and_multiindex_ingest",
+      "P2_N3_colab_multiindex_and_loocv"
+    ],
+    [
+      "P2_N3_colab_multiindex_and_loocv",
+      "P2_N4_colab_microgeo_and_coldtongue"
+    ],
+    [
+      "P2_N4_colab_microgeo_and_coldtongue",
+      "P2_N5_hub_v2_and_github_push"
+    ]
+  ]
+}

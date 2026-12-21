@@ -1,0 +1,496 @@
+{
+  "generated_utc": "2026-12-21T05:15:51.124728+00:00",
+  "elapsed_s": 100.11,
+  "path_a_90yr_snow_courses": {
+    "courses_loaded": [
+      {
+        "triplet": "05K03:CO:SNOW",
+        "name": "Berthoud Pass",
+        "elev_ft": 9720.0,
+        "lat": 39.831,
+        "lon": -105.757,
+        "begin_yr": 1936,
+        "end_yr": 2100,
+        "n_apr1_years": 88,
+        "min_wy": 1936,
+        "max_wy": 2025
+      },
+      {
+        "triplet": "06K12:CO:SNOW",
+        "name": "Middle Fork Campground",
+        "elev_ft": 8990.0,
+        "lat": 39.788,
+        "lon": -106.022,
+        "begin_yr": 1936,
+        "end_yr": 2100,
+        "n_apr1_years": 91,
+        "min_wy": 1936,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "06K06:CO:SNOW",
+        "name": "Nast Lake",
+        "elev_ft": 8690.0,
+        "lat": 39.301,
+        "lon": -106.613,
+        "begin_yr": 1936,
+        "end_yr": 2100,
+        "n_apr1_years": 86,
+        "min_wy": 1936,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "05K07:CO:SNOW",
+        "name": "Lapland",
+        "elev_ft": 9280.0,
+        "lat": 39.888,
+        "lon": -105.89,
+        "begin_yr": 1938,
+        "end_yr": 2100,
+        "n_apr1_years": 87,
+        "min_wy": 1938,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "05J08:CO:SNOW",
+        "name": "University Camp",
+        "elev_ft": 10310.0,
+        "lat": 40.033,
+        "lon": -105.567,
+        "begin_yr": 1938,
+        "end_yr": 2100,
+        "n_apr1_years": 87,
+        "min_wy": 1938,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "06K09:CO:SNOW",
+        "name": "Shrine Pass",
+        "elev_ft": 10610.0,
+        "lat": 39.533,
+        "lon": -106.217,
+        "begin_yr": 1942,
+        "end_yr": 2100,
+        "n_apr1_years": 84,
+        "min_wy": 1942,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "05K11:CO:SNOW",
+        "name": "Geneva Park",
+        "elev_ft": 9650.0,
+        "lat": 39.51,
+        "lon": -105.716,
+        "begin_yr": 1949,
+        "end_yr": 2100,
+        "n_apr1_years": 78,
+        "min_wy": 1949,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "05K16:CO:SNOW",
+        "name": "Snake River",
+        "elev_ft": 9720.0,
+        "lat": 39.618,
+        "lon": -105.924,
+        "begin_yr": 1951,
+        "end_yr": 2100,
+        "n_apr1_years": 75,
+        "min_wy": 1951,
+        "max_wy": 2026
+      },
+      {
+        "triplet": "05J25:CO:SNOW",
+        "name": "Boulder Falls",
+        "elev_ft": 9960.0,
+        "lat": 40.017,
+        "lon": -105.567,
+        "begin_yr": 1952,
+        "end_yr": 2100,
+        "n_apr1_years": 74,
+        "min_wy": 1952,
+        "max_wy": 2026
+      }
+    ],
+    "wy_range_with_oni": [
+      1950,
+      2026
+    ],
+    "n_winters": 77,
+    "pearson_r_oni_apr1": 0.03,
+    "pearson_p": 0.7944,
+    "r2_pct": 0.09,
+    "strong_super_en_n": 9,
+    "strong_super_en_mean_pct": 142.09,
+    "strong_super_en_median_pct": 99.64,
+    "strong_super_en_min_pct": 29.49,
+    "strong_super_en_max_pct": 320.65,
+    "strong_super_en_events": [
+      {
+        "WY": 1958,
+        "ONI_DJF": 1.69,
+        "ONI_PEAK_POS": 1.69,
+        "APR1_PCT": 198.16
+      },
+      {
+        "WY": 1966,
+        "ONI_DJF": 1.24,
+        "ONI_PEAK_POS": 1.82,
+        "APR1_PCT": 29.49
+      },
+      {
+        "WY": 1973,
+        "ONI_DJF": 1.55,
+        "ONI_PEAK_POS": 1.84,
+        "APR1_PCT": 320.65
+      },
+      {
+        "WY": 1983,
+        "ONI_DJF": 2.14,
+        "ONI_PEAK_POS": 2.14,
+        "APR1_PCT": 252.05
+      },
+      {
+        "WY": 1992,
+        "ONI_DJF": 1.54,
+        "ONI_PEAK_POS": 1.54,
+        "APR1_PCT": 53.68
+      },
+      {
+        "WY": 1998,
+        "ONI_DJF": 2.22,
+        "ONI_PEAK_POS": 2.37,
+        "APR1_PCT": 173.5
+      },
+      {
+        "WY": 2010,
+        "ONI_DJF": 1.47,
+        "ONI_PEAK_POS": 1.5,
+        "APR1_PCT": 53.92
+      },
+      {
+        "WY": 2016,
+        "ONI_DJF": 2.5,
+        "ONI_PEAK_POS": 2.59,
+        "APR1_PCT": 99.64
+      },
+      {
+        "WY": 2024,
+        "ONI_DJF": 1.84,
+        "ONI_PEAK_POS": 1.99,
+        "APR1_PCT": 97.7
+      }
+    ],
+    "la_nina_mean_pct": 143.36,
+    "neutral_mean_pct": 126.27
+  },
+  "path_b_multiindex_and_loocv": {
+    "latest_autumn_2026_indices": {
+      "PNA": {
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "latest_val": 2.3,
+        "autumn_mean": 0.73
+      },
+      "AO": {
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "latest_val": -0.17,
+        "autumn_mean": 0.76
+      }
+    },
+    "univariate_correlations": {
+      "concurrent_djf": {
+        "ONI_DJF": {
+          "n": 46,
+          "r": -0.018,
+          "r2_pct": 0.03,
+          "p": 0.9047
+        },
+        "EP_INDEX": {
+          "n": 45,
+          "r": 0.062,
+          "r2_pct": 0.39,
+          "p": 0.6837
+        },
+        "CP_INDEX": {
+          "n": 45,
+          "r": -0.157,
+          "r2_pct": 2.46,
+          "p": 0.3038
+        },
+        "PDO_DJF": {
+          "n": 46,
+          "r": 0.347,
+          "r2_pct": 12.06,
+          "p": 0.018
+        },
+        "PNA_DJF": {
+          "n": 46,
+          "r": -0.115,
+          "r2_pct": 1.31,
+          "p": 0.4486
+        },
+        "AO_DJF": {
+          "n": 46,
+          "r": 0.092,
+          "r2_pct": 0.85,
+          "p": 0.5425
+        },
+        "NAO_DJF": {
+          "n": 46,
+          "r": -0.039,
+          "r2_pct": 0.15,
+          "p": 0.7967
+        },
+        "QBO_DJF": {
+          "n": 46,
+          "r": 0.234,
+          "r2_pct": 5.48,
+          "p": 0.1174
+        }
+      },
+      "lead_autumn_ond": {
+        "ONI_OND": {
+          "n": 46,
+          "r": -0.026,
+          "r2_pct": 0.07,
+          "p": 0.8615
+        },
+        "EP_OND": {
+          "n": 44,
+          "r": 0.051,
+          "r2_pct": 0.26,
+          "p": 0.7412
+        },
+        "CP_OND": {
+          "n": 44,
+          "r": -0.156,
+          "r2_pct": 2.43,
+          "p": 0.3125
+        },
+        "PDO_OND": {
+          "n": 46,
+          "r": 0.333,
+          "r2_pct": 11.11,
+          "p": 0.0236
+        },
+        "PNA_OND": {
+          "n": 46,
+          "r": -0.164,
+          "r2_pct": 2.68,
+          "p": 0.277
+        },
+        "AO_OND": {
+          "n": 46,
+          "r": -0.081,
+          "r2_pct": 0.65,
+          "p": 0.5934
+        },
+        "NAO_OND": {
+          "n": 46,
+          "r": -0.141,
+          "r2_pct": 2.0,
+          "p": 0.3486
+        },
+        "QBO_OND": {
+          "n": 46,
+          "r": 0.156,
+          "r2_pct": 2.43,
+          "p": 0.3007
+        }
+      }
+    },
+    "spring_gain_correlations": {
+      "ONI_DJF": {
+        "n": 46,
+        "r": 0.264,
+        "r2_pct": 6.98,
+        "p": 0.076
+      },
+      "EP_INDEX": {
+        "n": 45,
+        "r": 0.286,
+        "r2_pct": 8.16,
+        "p": 0.0571
+      },
+      "CP_INDEX": {
+        "n": 45,
+        "r": -0.048,
+        "r2_pct": 0.23,
+        "p": 0.7555
+      },
+      "PDO_DJF": {
+        "n": 46,
+        "r": 0.423,
+        "r2_pct": 17.93,
+        "p": 0.0034
+      },
+      "PNA_DJF": {
+        "n": 46,
+        "r": 0.118,
+        "r2_pct": 1.39,
+        "p": 0.4347
+      },
+      "AO_DJF": {
+        "n": 46,
+        "r": -0.032,
+        "r2_pct": 0.11,
+        "p": 0.8303
+      }
+    },
+    "loocv_models": {
+      "oni_only_46yr": {
+        "n_years": 46,
+        "n_features": 1,
+        "alpha": 1.0,
+        "r2_in_sample_pct": 0.03,
+        "r2_loocv_pct": -7.53,
+        "rmse_loocv_pct_pts": 22.69,
+        "loocv_perm_p": 0.489,
+        "std_weights": [
+          -0.389
+        ]
+      },
+      "multiindex_autumn_lead_46yr": {
+        "n_years": 46,
+        "n_features": 6,
+        "alpha": 8.0,
+        "r2_in_sample_pct": 21.14,
+        "r2_loocv_pct": -1.54,
+        "rmse_loocv_pct_pts": 22.05,
+        "loocv_perm_p": 0.0755,
+        "std_weights": [
+          -1.984,
+          7.391,
+          -3.13,
+          0.891,
+          -4.115,
+          2.311
+        ],
+        "features": [
+          "ONI_OND",
+          "PDO_OND",
+          "PNA_OND",
+          "AO_OND",
+          "NAO_OND",
+          "QBO_OND"
+        ]
+      },
+      "multiindex_concurrent_djf_46yr": {
+        "n_years": 46,
+        "n_features": 6,
+        "alpha": 8.0,
+        "r2_in_sample_pct": 22.48,
+        "r2_loocv_pct": 6.69,
+        "rmse_loocv_pct_pts": 21.14,
+        "loocv_perm_p": 0.021,
+        "std_weights": [
+          -0.11,
+          7.501,
+          -4.111,
+          2.156,
+          -2.234,
+          3.43
+        ],
+        "features": [
+          "ONI_DJF",
+          "PDO_DJF",
+          "PNA_DJF",
+          "AO_DJF",
+          "NAO_DJF",
+          "QBO_DJF"
+        ]
+      },
+      "multiindex_concurrent_djf_77yr": {
+        "n_years": 77,
+        "n_features": 5,
+        "alpha": 10.0,
+        "r2_in_sample_pct": 3.83,
+        "r2_loocv_pct": -9.02,
+        "rmse_loocv_pct_pts": 100.57,
+        "loocv_perm_p": 0.5405,
+        "std_weights": [
+          4.694,
+          13.007,
+          -14.414,
+          6.917,
+          -3.132
+        ],
+        "features": [
+          "ONI_DJF",
+          "PDO_DJF",
+          "PNA_DJF",
+          "AO_DJF",
+          "NAO_DJF"
+        ]
+      }
+    }
+  },
+  "path_c_microgeography": {
+    "Berthoud Summit": {
+      "strong_en_peak_pct": 109.05,
+      "la_nina_peak_pct": 99.38,
+      "strong_en_spring_gain_in": 5.7,
+      "la_nina_spring_gain_in": 3.94,
+      "r_oni": 0.071,
+      "p_oni": 0.6377,
+      "r_pna": -0.018,
+      "p_pna": 0.9037,
+      "r_ao": -0.039,
+      "p_ao": 0.7994
+    },
+    "Vail Mountain": {
+      "strong_en_peak_pct": 115.06,
+      "la_nina_peak_pct": 114.96,
+      "strong_en_spring_gain_in": 5.35,
+      "la_nina_spring_gain_in": 3.57,
+      "r_oni": -0.021,
+      "p_oni": 0.8899,
+      "r_pna": -0.096,
+      "p_pna": 0.5253,
+      "r_ao": 0.035,
+      "p_ao": 0.8159
+    },
+    "Hoosier Pass": {
+      "strong_en_peak_pct": 97.98,
+      "la_nina_peak_pct": 102.64,
+      "strong_en_spring_gain_in": 4.13,
+      "la_nina_spring_gain_in": 3.11,
+      "r_oni": 0.004,
+      "p_oni": 0.98,
+      "r_pna": -0.094,
+      "p_pna": 0.5352,
+      "r_ao": 0.118,
+      "p_ao": 0.4338
+    },
+    "Copper Mountain": {
+      "strong_en_peak_pct": 90.8,
+      "la_nina_peak_pct": 99.17,
+      "strong_en_spring_gain_in": 3.62,
+      "la_nina_spring_gain_in": 2.42,
+      "r_oni": -0.102,
+      "p_oni": 0.4997,
+      "r_pna": -0.192,
+      "p_pna": 0.2004,
+      "r_ao": 0.162,
+      "p_ao": 0.2827
+    }
+  },
+  "path_d_cold_tongue_gradient": {
+    "wy_range": [
+      1982,
+      2026
+    ],
+    "nino4_minus_nino3_trend_c_per_decade": 0.083,
+    "nino4_minus_nino3_p": 0.2414,
+    "nino4_minus_nino12_trend_c_per_decade": 0.057,
+    "nino4_minus_nino12_p": 0.5085
+  }
+}
