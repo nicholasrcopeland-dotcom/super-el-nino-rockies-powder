@@ -1,0 +1,75 @@
+{
+  "id": "GOAL-elnino-rockies-demo-001",
+  "title": "Super El Nino, Global Warming & Colorado Rockies Powder (Winter Park - Vail - Breckenridge)",
+  "stage": "pre_run",
+  "user_intent": "Empirically investigate on-graph using Google Colab compute and public NOAA/NRCS SNOTEL data: (1) whether Super El Nino is caused by global warming, (2) whether Winter 2025-26 was truly one of the worst snow seasons in the Winter Park-Vail-Breckenridge triangle (anti-bias check), (3) whether the 2026-27 strong/super El Nino implies 'lots of powder' vs. warranted ambiguity, and (4) how worst-to-best interannual snowpack whiplash physically and statistically adds up.",
+  "compute_backend": "Google Colab (remote ephemeral VM)",
+  "waves": [
+    {
+      "id": "W1",
+      "label": "Scope, December 2026 ENSO Grounding & Public Data Acquisition (Colab)",
+      "nodes": [
+        {
+          "id": "N1_scope_and_current_enso",
+          "label": "Anchor Dec 2026 NOAA CPC ENSO/RONI state, triangle stations & validity criteria",
+          "state": "passed",
+          "summary": "Verified Dec 10, 2026 NOAA CPC El Nino Advisory (Nino-3.4 +2.3C, Nino-3 +3.6C, Nino-1+2 +5.0C; >81% strong-to-very-strong persistence JFM 2027; RONI methodology) and selected 8 Central Triangle + 3 Southern + 3 Northern Rockies SNOTEL stations."
+        },
+        {
+          "id": "N2_colab_public_data_ingest",
+          "label": "Fetch NOAA ONI/ERSSTv5 (1950-2026) & NRCS SNOTEL daily SWE/SNWD/TAVG (1981-2026) on Colab",
+          "state": "pending",
+          "summary": "Remote Colab VM fetches public NOAA CPC & USDA NRCS AWDB datasets with zero local CPU/RAM impact."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Empirical Statistical Modeling & Epistemic Sensitivity Audit (Colab)",
+      "nodes": [
+        {
+          "id": "N3_colab_empirical_analysis",
+          "label": "Run Super El Nino trend/power tests, WY2026 anti-bias check, ENSO dipole & powder SLR, and whiplash transitions",
+          "state": "pending",
+          "summary": "10,000-iteration bootstrap/permutation tests, ENSO-stratified SWE/powder-day/SLR metrics across Northern/Central/Southern Rockies, and lag-1 transition matrix."
+        },
+        {
+          "id": "N4_colab_sensitivity_and_teardown",
+          "label": "Leave-one-event-out & station sensitivity, R^2 signal-to-noise audit, and 0.00 CU/hr Colab teardown",
+          "state": "pending",
+          "summary": "Verify robustness against outlier events/stations and confirm zero active Colab billing."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Non-Oversimplified Synthesis & Visual Hub Delivery",
+      "nodes": [
+        {
+          "id": "N5_report_and_visual_hub",
+          "label": "Generate uncondensed empirical report, interactive HTML Hub, and 1-to-1 goal.html",
+          "state": "pending",
+          "summary": "Deliver plain-English, ambiguity-preserving synthesis with interactive figures and reproducible repo."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "N1_scope_and_current_enso",
+      "N2_colab_public_data_ingest"
+    ],
+    [
+      "N2_colab_public_data_ingest",
+      "N3_colab_empirical_analysis"
+    ],
+    [
+      "N3_colab_empirical_analysis",
+      "N4_colab_sensitivity_and_teardown"
+    ],
+    [
+      "N4_colab_sensitivity_and_teardown",
+      "N5_report_and_visual_hub"
+    ]
+  ]
+}

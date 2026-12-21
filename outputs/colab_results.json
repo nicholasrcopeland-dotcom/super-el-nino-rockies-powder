@@ -1,0 +1,1276 @@
+{
+  "generated_utc": "2026-12-21T04:37:12.017138+00:00",
+  "elapsed_s": 77.02,
+  "compute_host": "40023d9c1e1f",
+  "stations_loaded": [
+    {
+      "triplet": "335:CO:SNTL",
+      "name": "Berthoud Summit",
+      "area": "Winter Park",
+      "elev_ft": 11300,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "name": "Vail Mountain",
+      "area": "Vail",
+      "elev_ft": 10290,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "415:CO:SNTL",
+      "name": "Copper Mountain",
+      "area": "Copper/Vail-Breck",
+      "elev_ft": 10500,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "name": "Hoosier Pass",
+      "area": "Breckenridge",
+      "elev_ft": 11600,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "485:CO:SNTL",
+      "name": "Fremont Pass",
+      "area": "Copper/Breck/Leadville",
+      "elev_ft": 11400,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "505:CO:SNTL",
+      "name": "Grizzly Peak",
+      "area": "Loveland/A-Basin/Breck",
+      "elev_ft": 11100,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "564:CO:SNTL",
+      "name": "Lake Eldora",
+      "area": "Front Range (Lower Elev)",
+      "elev_ft": 9700,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "538:CO:SNTL",
+      "name": "Independence Pass",
+      "area": "Sawatch/Vail-Aspen",
+      "elev_ft": 10600,
+      "region": "central_triangle",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "874:CO:SNTL",
+      "name": "Wolf Creek Summit",
+      "area": "San Juans, CO",
+      "elev_ft": 10930,
+      "region": "southern_rockies",
+      "n_years": 40,
+      "min_wy": 1987,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "713:CO:SNTL",
+      "name": "Red Mountain Pass",
+      "area": "San Juans, CO",
+      "elev_ft": 11200,
+      "region": "southern_rockies",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "744:NM:SNTL",
+      "name": "Red River Pass #2",
+      "area": "Northern NM",
+      "elev_ft": 9850,
+      "region": "southern_rockies",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "754:MT:SNTL",
+      "name": "Shower Falls",
+      "area": "Bridger/Gallatin, MT",
+      "elev_ft": 8100,
+      "region": "northern_rockies",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "664:MT:SNTL",
+      "name": "Noisy Basin",
+      "area": "NW Montana",
+      "elev_ft": 6040,
+      "region": "northern_rockies",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    },
+    {
+      "triplet": "822:WY:SNTL",
+      "name": "Togwotee Pass",
+      "area": "Tetons/NW WY",
+      "elev_ft": 9580,
+      "region": "northern_rockies",
+      "n_years": 46,
+      "min_wy": 1981,
+      "max_wy": 2026
+    }
+  ],
+  "q1_super_elnino_global_warming": {
+    "oni_wy_range": [
+      1950,
+      2026
+    ],
+    "n_winters": 77,
+    "djf_oni_trend_per_decade_c": 0.0079,
+    "djf_oni_trend_p": 0.8771,
+    "abs_oni_trend_per_decade_c": 0.0241,
+    "abs_oni_trend_p": 0.4171,
+    "split_half_1950_1987_vs_1988_2026": {
+      "super_ge_2c_early": 1,
+      "super_ge_2c_late": 2,
+      "fisher_p_super": 1.0,
+      "strong_ge_1_5c_early": 4,
+      "strong_ge_1_5c_late": 5,
+      "fisher_p_strong": 1.0,
+      "djf_variance_ratio_late_over_early": 1.306,
+      "variance_perm_p": 0.1948
+    },
+    "super_and_strong_events_1950_2026": [
+      {
+        "WY": 1958,
+        "ONI_DJF": 1.69,
+        "ONI_PEAK_POS": 1.69,
+        "NINO12_ANOM": NaN,
+        "NINO3_ANOM": NaN,
+        "NINO4_ANOM": NaN,
+        "EP_MINUS_CP": NaN
+      },
+      {
+        "WY": 1966,
+        "ONI_DJF": 1.24,
+        "ONI_PEAK_POS": 1.82,
+        "NINO12_ANOM": NaN,
+        "NINO3_ANOM": NaN,
+        "NINO4_ANOM": NaN,
+        "EP_MINUS_CP": NaN
+      },
+      {
+        "WY": 1973,
+        "ONI_DJF": 1.55,
+        "ONI_PEAK_POS": 1.84,
+        "NINO12_ANOM": NaN,
+        "NINO3_ANOM": NaN,
+        "NINO4_ANOM": NaN,
+        "EP_MINUS_CP": NaN
+      },
+      {
+        "WY": 1983,
+        "ONI_DJF": 2.14,
+        "ONI_PEAK_POS": 2.14,
+        "NINO12_ANOM": 2.25,
+        "NINO3_ANOM": 2.5,
+        "NINO4_ANOM": 0.39,
+        "EP_MINUS_CP": 2.11
+      },
+      {
+        "WY": 1992,
+        "ONI_DJF": 1.54,
+        "ONI_PEAK_POS": 1.54,
+        "NINO12_ANOM": 0.17,
+        "NINO3_ANOM": 1.06,
+        "NINO4_ANOM": 0.67,
+        "EP_MINUS_CP": 0.38
+      },
+      {
+        "WY": 1998,
+        "ONI_DJF": 2.22,
+        "ONI_PEAK_POS": 2.37,
+        "NINO12_ANOM": 2.84,
+        "NINO3_ANOM": 2.67,
+        "NINO4_ANOM": 0.47,
+        "EP_MINUS_CP": 2.2
+      },
+      {
+        "WY": 2010,
+        "ONI_DJF": 1.47,
+        "ONI_PEAK_POS": 1.5,
+        "NINO12_ANOM": 0.11,
+        "NINO3_ANOM": 1.07,
+        "NINO4_ANOM": 1.08,
+        "EP_MINUS_CP": -0.01
+      },
+      {
+        "WY": 2016,
+        "ONI_DJF": 2.5,
+        "ONI_PEAK_POS": 2.59,
+        "NINO12_ANOM": 1.44,
+        "NINO3_ANOM": 2.33,
+        "NINO4_ANOM": 1.34,
+        "EP_MINUS_CP": 0.99
+      },
+      {
+        "WY": 2024,
+        "ONI_DJF": 1.84,
+        "ONI_PEAK_POS": 1.99,
+        "NINO12_ANOM": 1.05,
+        "NINO3_ANOM": 1.8,
+        "NINO4_ANOM": 1.35,
+        "EP_MINUS_CP": 0.45
+      }
+    ]
+  },
+  "q2_wy2026_antibias_verification": {
+    "triangle_wy2026_composite": {
+      "REGION": "central_triangle",
+      "WY": 2026.0,
+      "PEAK_SWE_PCT": 49.12,
+      "APR1_SWE_PCT": 26.97,
+      "PEAK_SWE_IN": 9.05,
+      "SPRING_GAIN_IN": -3.06,
+      "POW_4IN": 7.12,
+      "POW_6IN": 2.38,
+      "MEDIAN_SLR": 9.94,
+      "STORM_TAVG_F": 22.61,
+      "DJF_TAVG_F": 21.3,
+      "MAR_TAVG_F": 33.23,
+      "N_STATIONS": 8.0,
+      "ONI_DJF": -0.39,
+      "ONI_PEAK_POS": -0.21,
+      "ONI_PEAK_SIGNED": -0.61,
+      "ENSO_PHASE": "Neutral (-0.5..+0.5)",
+      "N_SEASONS": 4.0,
+      "NINO12_ANOM": 0.07,
+      "NINO3_ANOM": -0.4,
+      "NINO4_ANOM": -0.01,
+      "NINO34_ANOM": -0.45,
+      "EP_MINUS_CP": -0.39,
+      "PEAK_RANK_ASC": 1.0,
+      "APR1_RANK_ASC": 1.0,
+      "PEAK_PCTILE": 2.17
+    },
+    "triangle_1991_2020_djf_tavg_f": 15.86,
+    "triangle_1991_2020_mar_tavg_f": 23.49,
+    "triangle_1991_2020_pow4_mean": 13.11,
+    "station_level_wy2026": [
+      {
+        "TRIPLET": "531:CO:SNTL",
+        "NAME": "Hoosier Pass",
+        "AREA": "Breckenridge",
+        "ELEV_FT": 11600,
+        "PEAK_SWE": 7.9,
+        "PEAK_SWE_PCT": 45.66,
+        "PEAK_SWE_PCTILE": 2.17,
+        "APR1_SWE": 6.3,
+        "APR1_SWE_PCT": 41.86,
+        "POW_4IN": 5.0,
+        "POW_6IN": 3.0,
+        "DJF_TAVG_F": 20.24,
+        "MAR_TAVG_F": 31.78
+      },
+      {
+        "TRIPLET": "842:CO:SNTL",
+        "NAME": "Vail Mountain",
+        "AREA": "Vail",
+        "ELEV_FT": 10290,
+        "PEAK_SWE": 9.5,
+        "PEAK_SWE_PCT": 45.67,
+        "PEAK_SWE_PCTILE": 2.17,
+        "APR1_SWE": 0.4,
+        "APR1_SWE_PCT": 2.13,
+        "POW_4IN": 6.0,
+        "POW_6IN": 0.0,
+        "DJF_TAVG_F": 23.24,
+        "MAR_TAVG_F": 35.55
+      },
+      {
+        "TRIPLET": "538:CO:SNTL",
+        "NAME": "Independence Pass",
+        "AREA": "Sawatch/Vail-Aspen",
+        "ELEV_FT": 10600,
+        "PEAK_SWE": 6.8,
+        "PEAK_SWE_PCT": 47.06,
+        "PEAK_SWE_PCTILE": 2.17,
+        "APR1_SWE": 0.7,
+        "APR1_SWE_PCT": 5.05,
+        "POW_4IN": 9.0,
+        "POW_6IN": 5.0,
+        "DJF_TAVG_F": 23.73,
+        "MAR_TAVG_F": 35.94
+      },
+      {
+        "TRIPLET": "415:CO:SNTL",
+        "NAME": "Copper Mountain",
+        "AREA": "Copper/Vail-Breck",
+        "ELEV_FT": 10500,
+        "PEAK_SWE": 8.2,
+        "PEAK_SWE_PCT": 47.13,
+        "PEAK_SWE_PCTILE": 2.17,
+        "APR1_SWE": 4.6,
+        "APR1_SWE_PCT": 32.06,
+        "POW_4IN": 9.0,
+        "POW_6IN": 3.0,
+        "DJF_TAVG_F": 20.03,
+        "MAR_TAVG_F": 32.4
+      },
+      {
+        "TRIPLET": "485:CO:SNTL",
+        "NAME": "Fremont Pass",
+        "AREA": "Copper/Breck/Leadville",
+        "ELEV_FT": 11400,
+        "PEAK_SWE": 9.8,
+        "PEAK_SWE_PCT": 47.23,
+        "PEAK_SWE_PCTILE": 2.17,
+        "APR1_SWE": 7.3,
+        "APR1_SWE_PCT": 46.5,
+        "POW_4IN": 5.0,
+        "POW_6IN": 0.0,
+        "DJF_TAVG_F": 17.99,
+        "MAR_TAVG_F": 30.19
+      },
+      {
+        "TRIPLET": "505:CO:SNTL",
+        "NAME": "Grizzly Peak",
+        "AREA": "Loveland/A-Basin/Breck",
+        "ELEV_FT": 11100,
+        "PEAK_SWE": 10.2,
+        "PEAK_SWE_PCT": 51.91,
+        "PEAK_SWE_PCTILE": 6.52,
+        "APR1_SWE": 7.2,
+        "APR1_SWE_PCT": 43.37,
+        "POW_4IN": 6.0,
+        "POW_6IN": 4.0,
+        "DJF_TAVG_F": 19.36,
+        "MAR_TAVG_F": 31.27
+      },
+      {
+        "TRIPLET": "335:CO:SNTL",
+        "NAME": "Berthoud Summit",
+        "AREA": "Winter Park",
+        "ELEV_FT": 11300,
+        "PEAK_SWE": 12.2,
+        "PEAK_SWE_PCT": 52.59,
+        "PEAK_SWE_PCTILE": 4.35,
+        "APR1_SWE": 7.6,
+        "APR1_SWE_PCT": 41.64,
+        "POW_4IN": 11.0,
+        "POW_6IN": 2.0,
+        "DJF_TAVG_F": 19.28,
+        "MAR_TAVG_F": 31.51
+      },
+      {
+        "TRIPLET": "564:CO:SNTL",
+        "NAME": "Lake Eldora",
+        "AREA": "Front Range (Lower Elev)",
+        "ELEV_FT": 9700,
+        "PEAK_SWE": 7.8,
+        "PEAK_SWE_PCT": 55.71,
+        "PEAK_SWE_PCTILE": 8.7,
+        "APR1_SWE": 0.4,
+        "APR1_SWE_PCT": 3.19,
+        "POW_4IN": 6.0,
+        "POW_6IN": 2.0,
+        "DJF_TAVG_F": 26.55,
+        "MAR_TAVG_F": 37.21
+      }
+    ],
+    "worst_7_winters_since_1981": [
+      {
+        "WY": 2026,
+        "PEAK_SWE_PCT": 49.12011029231798,
+        "APR1_SWE_PCT": 26.97492766489973,
+        "POW_4IN": 7.125,
+        "DJF_TAVG_F": 21.301666666666666,
+        "MAR_TAVG_F": 33.23064516129032,
+        "ONI_DJF": -0.39,
+        "ENSO_PHASE": "Neutral (-0.5..+0.5)"
+      },
+      {
+        "WY": 2002,
+        "PEAK_SWE_PCT": 58.63787533837706,
+        "APR1_SWE_PCT": 61.72481371885245,
+        "POW_4IN": 4.0,
+        "DJF_TAVG_F": 13.811388888888889,
+        "MAR_TAVG_F": 19.36415322580645,
+        "ONI_DJF": -0.15,
+        "ENSO_PHASE": "Neutral (-0.5..+0.5)"
+      },
+      {
+        "WY": 1981,
+        "PEAK_SWE_PCT": 59.45201081301822,
+        "APR1_SWE_PCT": 61.28390716054723,
+        "POW_4IN": NaN,
+        "DJF_TAVG_F": NaN,
+        "MAR_TAVG_F": NaN,
+        "ONI_DJF": -0.27,
+        "ENSO_PHASE": "Neutral (-0.5..+0.5)"
+      },
+      {
+        "WY": 2012,
+        "PEAK_SWE_PCT": 63.60523500807737,
+        "APR1_SWE_PCT": 51.12286635208426,
+        "POW_4IN": 9.125,
+        "DJF_TAVG_F": 16.211920024420024,
+        "MAR_TAVG_F": 28.63951612903226,
+        "ONI_DJF": -0.71,
+        "ENSO_PHASE": "La Nina (<=-0.5)"
+      },
+      {
+        "WY": 2004,
+        "PEAK_SWE_PCT": 70.82917512143604,
+        "APR1_SWE_PCT": 64.28923347660215,
+        "POW_4IN": 11.666666666666666,
+        "DJF_TAVG_F": 15.633505513583637,
+        "MAR_TAVG_F": 27.680094086021505,
+        "ONI_DJF": 0.34,
+        "ENSO_PHASE": "Neutral (-0.5..+0.5)"
+      },
+      {
+        "WY": 2021,
+        "PEAK_SWE_PCT": 80.59031307623475,
+        "APR1_SWE_PCT": 89.18947390272979,
+        "POW_4IN": 12.875,
+        "DJF_TAVG_F": 15.931666666666667,
+        "MAR_TAVG_F": 22.495967741935484,
+        "ONI_DJF": -0.99,
+        "ENSO_PHASE": "La Nina (<=-0.5)"
+      },
+      {
+        "WY": 2022,
+        "PEAK_SWE_PCT": 81.04548100391767,
+        "APR1_SWE_PCT": 85.32403096785154,
+        "POW_4IN": 9.125,
+        "DJF_TAVG_F": 16.889279026217228,
+        "MAR_TAVG_F": 22.098790322580644,
+        "ONI_DJF": -0.76,
+        "ENSO_PHASE": "La Nina (<=-0.5)"
+      }
+    ]
+  },
+  "q3_enso_dipole_and_powder": {
+    "dipole_summary": {
+      "northern_rockies": {
+        "La Nina (<=-0.5)": {
+          "n_years": 16,
+          "years": [
+            1984,
+            1985,
+            1989,
+            1996,
+            1999,
+            2000,
+            2001,
+            2006,
+            2008,
+            2009,
+            2011,
+            2012,
+            2018,
+            2021,
+            2022,
+            2023
+          ],
+          "peak_swe_pct_mean": 108.46,
+          "peak_swe_pct_ci95": [
+            98.71,
+            119.03
+          ],
+          "peak_swe_pct_median": 102.22,
+          "peak_swe_pct_min": 75.6,
+          "peak_swe_pct_max": 158.29,
+          "pow_4in_mean": 22.31,
+          "pow_4in_ci95": [
+            20.14,
+            24.22
+          ],
+          "median_slr_mean": 7.47,
+          "djf_tavg_f_mean": 13.95,
+          "spring_gain_in_mean": 5.62
+        },
+        "Neutral (-0.5..+0.5)": {
+          "n_years": 15,
+          "years": [
+            1981,
+            1982,
+            1986,
+            1990,
+            1991,
+            1993,
+            1994,
+            1997,
+            2002,
+            2004,
+            2013,
+            2014,
+            2017,
+            2025,
+            2026
+          ],
+          "peak_swe_pct_mean": 107.42,
+          "peak_swe_pct_ci95": [
+            96.69,
+            118.51
+          ],
+          "peak_swe_pct_median": 105.07,
+          "peak_swe_pct_min": 73.32,
+          "peak_swe_pct_max": 153.5,
+          "pow_4in_mean": 20.48,
+          "pow_4in_ci95": [
+            19.0,
+            21.86
+          ],
+          "median_slr_mean": 7.75,
+          "djf_tavg_f_mean": 14.44,
+          "spring_gain_in_mean": 5.38
+        },
+        "Weak/Mod El Nino (+0.5..+1.5)": {
+          "n_years": 9,
+          "years": [
+            1987,
+            1988,
+            1995,
+            2003,
+            2005,
+            2007,
+            2015,
+            2019,
+            2020
+          ],
+          "peak_swe_pct_mean": 93.21,
+          "peak_swe_pct_ci95": [
+            84.43,
+            102.71
+          ],
+          "peak_swe_pct_median": 90.95,
+          "peak_swe_pct_min": 72.16,
+          "peak_swe_pct_max": 117.01,
+          "pow_4in_mean": 18.17,
+          "pow_4in_ci95": [
+            16.56,
+            19.39
+          ],
+          "median_slr_mean": 7.73,
+          "djf_tavg_f_mean": 15.36,
+          "spring_gain_in_mean": 4.93
+        },
+        "Strong/Super El Nino (>=+1.5)": {
+          "n_years": 6,
+          "years": [
+            1983,
+            1992,
+            1998,
+            2010,
+            2016,
+            2024
+          ],
+          "peak_swe_pct_mean": 94.03,
+          "peak_swe_pct_ci95": [
+            86.47,
+            104.5
+          ],
+          "peak_swe_pct_median": 90.77,
+          "peak_swe_pct_min": 80.99,
+          "peak_swe_pct_max": 117.33,
+          "pow_4in_mean": 18.25,
+          "pow_4in_ci95": [
+            16.5,
+            19.25
+          ],
+          "median_slr_mean": 7.46,
+          "djf_tavg_f_mean": 17.66,
+          "spring_gain_in_mean": 4.98
+        }
+      },
+      "central_triangle": {
+        "La Nina (<=-0.5)": {
+          "n_years": 16,
+          "years": [
+            1984,
+            1985,
+            1989,
+            1996,
+            1999,
+            2000,
+            2001,
+            2006,
+            2008,
+            2009,
+            2011,
+            2012,
+            2018,
+            2021,
+            2022,
+            2023
+          ],
+          "peak_swe_pct_mean": 103.17,
+          "peak_swe_pct_ci95": [
+            91.99,
+            115.09
+          ],
+          "peak_swe_pct_median": 95.48,
+          "peak_swe_pct_min": 63.61,
+          "peak_swe_pct_max": 148.0,
+          "pow_4in_mean": 12.88,
+          "pow_4in_ci95": [
+            10.63,
+            15.72
+          ],
+          "median_slr_mean": 9.45,
+          "djf_tavg_f_mean": 15.45,
+          "spring_gain_in_mean": 2.93
+        },
+        "Neutral (-0.5..+0.5)": {
+          "n_years": 15,
+          "years": [
+            1981,
+            1982,
+            1986,
+            1990,
+            1991,
+            1993,
+            1994,
+            1997,
+            2002,
+            2004,
+            2013,
+            2014,
+            2017,
+            2025,
+            2026
+          ],
+          "peak_swe_pct_mean": 92.6,
+          "peak_swe_pct_ci95": [
+            79.94,
+            105.44
+          ],
+          "peak_swe_pct_median": 92.43,
+          "peak_swe_pct_min": 49.12,
+          "peak_swe_pct_max": 142.84,
+          "pow_4in_mean": 11.43,
+          "pow_4in_ci95": [
+            8.18,
+            14.4
+          ],
+          "median_slr_mean": 8.69,
+          "djf_tavg_f_mean": 15.94,
+          "spring_gain_in_mean": 2.34
+        },
+        "Weak/Mod El Nino (+0.5..+1.5)": {
+          "n_years": 9,
+          "years": [
+            1987,
+            1988,
+            1995,
+            2003,
+            2005,
+            2007,
+            2015,
+            2019,
+            2020
+          ],
+          "peak_swe_pct_mean": 100.9,
+          "peak_swe_pct_ci95": [
+            92.33,
+            110.32
+          ],
+          "peak_swe_pct_median": 95.32,
+          "peak_swe_pct_min": 86.21,
+          "peak_swe_pct_max": 126.81,
+          "pow_4in_mean": 12.79,
+          "pow_4in_ci95": [
+            10.73,
+            14.79
+          ],
+          "median_slr_mean": 8.83,
+          "djf_tavg_f_mean": 16.07,
+          "spring_gain_in_mean": 3.15
+        },
+        "Strong/Super El Nino (>=+1.5)": {
+          "n_years": 6,
+          "years": [
+            1983,
+            1992,
+            1998,
+            2010,
+            2016,
+            2024
+          ],
+          "peak_swe_pct_mean": 101.38,
+          "peak_swe_pct_ci95": [
+            93.36,
+            112.34
+          ],
+          "peak_swe_pct_median": 98.44,
+          "peak_swe_pct_min": 88.82,
+          "peak_swe_pct_max": 127.19,
+          "pow_4in_mean": 14.42,
+          "pow_4in_ci95": [
+            13.25,
+            16.62
+          ],
+          "median_slr_mean": 9.4,
+          "djf_tavg_f_mean": 15.48,
+          "spring_gain_in_mean": 4.47
+        }
+      },
+      "southern_rockies": {
+        "La Nina (<=-0.5)": {
+          "n_years": 16,
+          "years": [
+            1984,
+            1985,
+            1989,
+            1996,
+            1999,
+            2000,
+            2001,
+            2006,
+            2008,
+            2009,
+            2011,
+            2012,
+            2018,
+            2021,
+            2022,
+            2023
+          ],
+          "peak_swe_pct_mean": 100.71,
+          "peak_swe_pct_ci95": [
+            85.85,
+            115.72
+          ],
+          "peak_swe_pct_median": 91.58,
+          "peak_swe_pct_min": 56.53,
+          "peak_swe_pct_max": 164.02,
+          "pow_4in_mean": 16.1,
+          "pow_4in_ci95": [
+            13.57,
+            18.46
+          ],
+          "median_slr_mean": 7.68,
+          "djf_tavg_f_mean": 16.5,
+          "spring_gain_in_mean": 2.89
+        },
+        "Neutral (-0.5..+0.5)": {
+          "n_years": 15,
+          "years": [
+            1981,
+            1982,
+            1986,
+            1990,
+            1991,
+            1993,
+            1994,
+            1997,
+            2002,
+            2004,
+            2013,
+            2014,
+            2017,
+            2025,
+            2026
+          ],
+          "peak_swe_pct_mean": 95.28,
+          "peak_swe_pct_ci95": [
+            76.9,
+            113.45
+          ],
+          "peak_swe_pct_median": 95.72,
+          "peak_swe_pct_min": 35.4,
+          "peak_swe_pct_max": 159.94,
+          "pow_4in_mean": 15.88,
+          "pow_4in_ci95": [
+            12.46,
+            20.08
+          ],
+          "median_slr_mean": 8.2,
+          "djf_tavg_f_mean": 19.18,
+          "spring_gain_in_mean": 2.17
+        },
+        "Weak/Mod El Nino (+0.5..+1.5)": {
+          "n_years": 9,
+          "years": [
+            1987,
+            1988,
+            1995,
+            2003,
+            2005,
+            2007,
+            2015,
+            2019,
+            2020
+          ],
+          "peak_swe_pct_mean": 111.23,
+          "peak_swe_pct_ci95": [
+            94.98,
+            128.01
+          ],
+          "peak_swe_pct_median": 103.3,
+          "peak_swe_pct_min": 76.54,
+          "peak_swe_pct_max": 148.71,
+          "pow_4in_mean": 13.72,
+          "pow_4in_ci95": [
+            11.11,
+            16.39
+          ],
+          "median_slr_mean": 7.69,
+          "djf_tavg_f_mean": 19.8,
+          "spring_gain_in_mean": 3.34
+        },
+        "Strong/Super El Nino (>=+1.5)": {
+          "n_years": 6,
+          "years": [
+            1983,
+            1992,
+            1998,
+            2010,
+            2016,
+            2024
+          ],
+          "peak_swe_pct_mean": 127.09,
+          "peak_swe_pct_ci95": [
+            102.8,
+            162.13
+          ],
+          "peak_swe_pct_median": 113.15,
+          "peak_swe_pct_min": 92.11,
+          "peak_swe_pct_max": 207.89,
+          "pow_4in_mean": 18.42,
+          "pow_4in_ci95": [
+            15.83,
+            22.25
+          ],
+          "median_slr_mean": 7.82,
+          "djf_tavg_f_mean": 18.47,
+          "spring_gain_in_mean": 5.32
+        }
+      }
+    },
+    "correlations_oni_vs_peak_swe": {
+      "northern_rockies": {
+        "n_years": 46,
+        "pearson_r": -0.314,
+        "pearson_p": 0.0333,
+        "pearson_r_ci95": [
+          -0.508,
+          -0.083
+        ],
+        "r_squared_pct": 9.89,
+        "spearman_rho": -0.327,
+        "spearman_p": 0.0267
+      },
+      "central_triangle": {
+        "n_years": 46,
+        "pearson_r": -0.018,
+        "pearson_p": 0.9047,
+        "pearson_r_ci95": [
+          -0.245,
+          0.231
+        ],
+        "r_squared_pct": 0.03,
+        "spearman_rho": -0.004,
+        "spearman_p": 0.9805
+      },
+      "southern_rockies": {
+        "n_years": 46,
+        "pearson_r": 0.279,
+        "pearson_p": 0.0604,
+        "pearson_r_ci95": [
+          0.001,
+          0.526
+        ],
+        "r_squared_pct": 7.79,
+        "spearman_rho": 0.237,
+        "spearman_p": 0.112
+      }
+    },
+    "strong_elnino_years_in_triangle": [
+      {
+        "WY": 1983,
+        "ONI_DJF": 2.14,
+        "ONI_PEAK_POS": 2.14,
+        "NINO3_ANOM": 2.5,
+        "NINO4_ANOM": 0.3933333333333333,
+        "EP_MINUS_CP": 2.1066666666666665,
+        "PEAK_SWE_PCT": 127.18889079320103,
+        "APR1_SWE_PCT": 110.29953730644914,
+        "SPRING_GAIN_IN": 6.6000000000000005,
+        "POW_4IN": NaN,
+        "POW_6IN": NaN,
+        "MEDIAN_SLR": NaN,
+        "DJF_TAVG_F": NaN
+      },
+      {
+        "WY": 1992,
+        "ONI_DJF": 1.54,
+        "ONI_PEAK_POS": 1.54,
+        "NINO3_ANOM": 1.0566666666666666,
+        "NINO4_ANOM": 0.6733333333333333,
+        "EP_MINUS_CP": 0.3833333333333333,
+        "PEAK_SWE_PCT": 92.82344260287408,
+        "APR1_SWE_PCT": 100.85237108018504,
+        "SPRING_GAIN_IN": 5.1375,
+        "POW_4IN": NaN,
+        "POW_6IN": NaN,
+        "MEDIAN_SLR": NaN,
+        "DJF_TAVG_F": 16.539349816849818
+      },
+      {
+        "WY": 1998,
+        "ONI_DJF": 2.22,
+        "ONI_PEAK_POS": 2.37,
+        "NINO3_ANOM": 2.67,
+        "NINO4_ANOM": 0.4666666666666666,
+        "EP_MINUS_CP": 2.203333333333333,
+        "PEAK_SWE_PCT": 97.09783359873717,
+        "APR1_SWE_PCT": 95.72178075394464,
+        "SPRING_GAIN_IN": 3.4875,
+        "POW_4IN": NaN,
+        "POW_6IN": NaN,
+        "MEDIAN_SLR": NaN,
+        "DJF_TAVG_F": 12.858302469135802
+      },
+      {
+        "WY": 2010,
+        "ONI_DJF": 1.47,
+        "ONI_PEAK_POS": 1.5,
+        "NINO3_ANOM": 1.07,
+        "NINO4_ANOM": 1.0833333333333333,
+        "EP_MINUS_CP": -0.013333333333333197,
+        "PEAK_SWE_PCT": 88.82461097715107,
+        "APR1_SWE_PCT": 88.34542265913153,
+        "SPRING_GAIN_IN": 3.0250000000000004,
+        "POW_4IN": 13.375,
+        "POW_6IN": 5.75,
+        "MEDIAN_SLR": 10.243055555555554,
+        "DJF_TAVG_F": 13.606823313530501
+      },
+      {
+        "WY": 2016,
+        "ONI_DJF": 2.5,
+        "ONI_PEAK_POS": 2.59,
+        "NINO3_ANOM": 2.33,
+        "NINO4_ANOM": 1.3433333333333335,
+        "EP_MINUS_CP": 0.9866666666666666,
+        "PEAK_SWE_PCT": 102.5385025689707,
+        "APR1_SWE_PCT": 107.24837073882176,
+        "SPRING_GAIN_IN": 4.3125,
+        "POW_4IN": 16.625,
+        "POW_6IN": 7.0,
+        "MEDIAN_SLR": 9.247519841269837,
+        "DJF_TAVG_F": 17.28118291592129
+      },
+      {
+        "WY": 2024,
+        "ONI_DJF": 1.84,
+        "ONI_PEAK_POS": 1.99,
+        "NINO3_ANOM": 1.8,
+        "NINO4_ANOM": 1.3533333333333333,
+        "EP_MINUS_CP": 0.44666666666666677,
+        "PEAK_SWE_PCT": 99.7830667010071,
+        "APR1_SWE_PCT": 104.62207528296547,
+        "SPRING_GAIN_IN": 4.2625,
+        "POW_4IN": 13.25,
+        "POW_6IN": 6.25,
+        "MEDIAN_SLR": 8.708333333333329,
+        "DJF_TAVG_F": 17.136823846884823
+      }
+    ],
+    "elevation_contrast_in_triangle": {
+      "High (>=11,000 ft)": {
+        "strong_en_swe_pct": 98.95,
+        "la_nina_swe_pct": 101.54,
+        "strong_en_slr": 9.54,
+        "la_nina_slr": 8.94,
+        "strong_en_djf_tavg_f": 13.07,
+        "la_nina_djf_tavg_f": 13.8,
+        "wy2026_swe_pct": 49.35
+      },
+      "Mid/Lower (<11,000 ft)": {
+        "strong_en_swe_pct": 103.8,
+        "la_nina_swe_pct": 104.8,
+        "strong_en_slr": 9.25,
+        "la_nina_slr": 9.1,
+        "strong_en_djf_tavg_f": 17.9,
+        "la_nina_djf_tavg_f": 18.02,
+        "wy2026_swe_pct": 48.89
+      }
+    }
+  },
+  "q4_whiplash_and_transitions": {
+    "lag1_autocorr_r": 0.119,
+    "lag1_autocorr_p": 0.4364,
+    "lag1_autocorr_ci95": [
+      -0.211,
+      0.425
+    ],
+    "quartile_cutoffs_swe_pct": [
+      87.2,
+      95.4,
+      112.9
+    ],
+    "transition_probs_pct": {
+      "Q1 (Bottom 25%)": {
+        "Q1 (Bottom 25%)": 27.3,
+        "Q2 (25-50%)": 18.2,
+        "Q3 (50-75%)": 36.4,
+        "Q4 (Top 25%)": 16.7
+      },
+      "Q2 (25-50%)": {
+        "Q1 (Bottom 25%)": 36.4,
+        "Q2 (25-50%)": 18.2,
+        "Q3 (50-75%)": 18.2,
+        "Q4 (Top 25%)": 25.0
+      },
+      "Q3 (50-75%)": {
+        "Q1 (Bottom 25%)": 18.2,
+        "Q2 (25-50%)": 18.2,
+        "Q3 (50-75%)": 36.4,
+        "Q4 (Top 25%)": 25.0
+      },
+      "Q4 (Top 25%)": {
+        "Q1 (Bottom 25%)": 18.2,
+        "Q2 (25-50%)": 45.5,
+        "Q3 (50-75%)": 9.1,
+        "Q4 (Top 25%)": 33.3
+      }
+    },
+    "transition_counts": {
+      "Q1 (Bottom 25%)": {
+        "Q1 (Bottom 25%)": 3,
+        "Q2 (25-50%)": 2,
+        "Q3 (50-75%)": 4,
+        "Q4 (Top 25%)": 2
+      },
+      "Q2 (25-50%)": {
+        "Q1 (Bottom 25%)": 4,
+        "Q2 (25-50%)": 2,
+        "Q3 (50-75%)": 2,
+        "Q4 (Top 25%)": 3
+      },
+      "Q3 (50-75%)": {
+        "Q1 (Bottom 25%)": 2,
+        "Q2 (25-50%)": 2,
+        "Q3 (50-75%)": 4,
+        "Q4 (Top 25%)": 3
+      },
+      "Q4 (Top 25%)": {
+        "Q1 (Bottom 25%)": 2,
+        "Q2 (25-50%)": 5,
+        "Q3 (50-75%)": 1,
+        "Q4 (Top 25%)": 4
+      }
+    },
+    "q1_rebounds_history": [
+      {
+        "WY": 1981,
+        "PEAK_SWE_PCT": 59.45201081301822,
+        "ONI_DJF": -0.27,
+        "NEXT_WY": 1982.0,
+        "NEXT_SWE_PCT": 112.12121556672105,
+        "NEXT_QUARTILE": "Q3 (50-75%)",
+        "NEXT_ONI_DJF": -0.05
+      },
+      {
+        "WY": 1987,
+        "PEAK_SWE_PCT": 87.08109830997037,
+        "ONI_DJF": 1.18,
+        "NEXT_WY": 1988.0,
+        "NEXT_SWE_PCT": 87.28183855195006,
+        "NEXT_QUARTILE": "Q2 (25-50%)",
+        "NEXT_ONI_DJF": 0.63
+      },
+      {
+        "WY": 1990,
+        "PEAK_SWE_PCT": 84.96122398643021,
+        "ONI_DJF": 0.18,
+        "NEXT_WY": 1991.0,
+        "NEXT_SWE_PCT": 89.65853324736456,
+        "NEXT_QUARTILE": "Q2 (25-50%)",
+        "NEXT_ONI_DJF": 0.35
+      },
+      {
+        "WY": 2001,
+        "PEAK_SWE_PCT": 87.18296962047134,
+        "ONI_DJF": -0.76,
+        "NEXT_WY": 2002.0,
+        "NEXT_SWE_PCT": 58.63787533837706,
+        "NEXT_QUARTILE": "Q1 (Bottom 25%)",
+        "NEXT_ONI_DJF": -0.15
+      },
+      {
+        "WY": 2002,
+        "PEAK_SWE_PCT": 58.63787533837706,
+        "ONI_DJF": -0.15,
+        "NEXT_WY": 2003.0,
+        "NEXT_SWE_PCT": 113.24450746536887,
+        "NEXT_QUARTILE": "Q4 (Top 25%)",
+        "NEXT_ONI_DJF": 0.9
+      },
+      {
+        "WY": 2004,
+        "PEAK_SWE_PCT": 70.82917512143604,
+        "ONI_DJF": 0.34,
+        "NEXT_WY": 2005.0,
+        "NEXT_SWE_PCT": 86.21097268586995,
+        "NEXT_QUARTILE": "Q1 (Bottom 25%)",
+        "NEXT_ONI_DJF": 0.62
+      },
+      {
+        "WY": 2005,
+        "PEAK_SWE_PCT": 86.21097268586995,
+        "ONI_DJF": 0.62,
+        "NEXT_WY": 2006.0,
+        "NEXT_SWE_PCT": 112.39399827041727,
+        "NEXT_QUARTILE": "Q3 (50-75%)",
+        "NEXT_ONI_DJF": -0.86
+      },
+      {
+        "WY": 2012,
+        "PEAK_SWE_PCT": 63.60523500807737,
+        "ONI_DJF": -0.71,
+        "NEXT_WY": 2013.0,
+        "NEXT_SWE_PCT": 87.7563251539191,
+        "NEXT_QUARTILE": "Q2 (25-50%)",
+        "NEXT_ONI_DJF": -0.24
+      },
+      {
+        "WY": 2018,
+        "PEAK_SWE_PCT": 83.80579568504069,
+        "ONI_DJF": -0.71,
+        "NEXT_WY": 2019.0,
+        "NEXT_SWE_PCT": 116.27709683246385,
+        "NEXT_QUARTILE": "Q4 (Top 25%)",
+        "NEXT_ONI_DJF": 0.99
+      },
+      {
+        "WY": 2021,
+        "PEAK_SWE_PCT": 80.59031307623475,
+        "ONI_DJF": -0.99,
+        "NEXT_WY": 2022.0,
+        "NEXT_SWE_PCT": 81.04548100391767,
+        "NEXT_QUARTILE": "Q1 (Bottom 25%)",
+        "NEXT_ONI_DJF": -0.76
+      },
+      {
+        "WY": 2022,
+        "PEAK_SWE_PCT": 81.04548100391767,
+        "ONI_DJF": -0.76,
+        "NEXT_WY": 2023.0,
+        "NEXT_SWE_PCT": 95.00123353081392,
+        "NEXT_QUARTILE": "Q2 (25-50%)",
+        "NEXT_ONI_DJF": -0.55
+      }
+    ]
+  },
+  "n4_sensitivity_audit": {
+    "leave_one_strong_elnino_out": [
+      {
+        "dropped_wy": 1983,
+        "remaining_mean_swe_pct": 96.21,
+        "remaining_median_swe_pct": 97.1,
+        "remaining_mean_pow4": 14.42
+      },
+      {
+        "dropped_wy": 1992,
+        "remaining_mean_swe_pct": 103.09,
+        "remaining_median_swe_pct": 99.78,
+        "remaining_mean_pow4": 14.42
+      },
+      {
+        "dropped_wy": 1998,
+        "remaining_mean_swe_pct": 102.23,
+        "remaining_median_swe_pct": 99.78,
+        "remaining_mean_pow4": 14.42
+      },
+      {
+        "dropped_wy": 2010,
+        "remaining_mean_swe_pct": 103.89,
+        "remaining_median_swe_pct": 99.78,
+        "remaining_mean_pow4": 14.94
+      },
+      {
+        "dropped_wy": 2016,
+        "remaining_mean_swe_pct": 101.14,
+        "remaining_median_swe_pct": 97.1,
+        "remaining_mean_pow4": 13.31
+      },
+      {
+        "dropped_wy": 2024,
+        "remaining_mean_swe_pct": 101.69,
+        "remaining_median_swe_pct": 97.1,
+        "remaining_mean_pow4": 15.0
+      }
+    ],
+    "leave_one_triangle_station_out": [
+      {
+        "dropped_station": "Berthoud Summit (335:CO:SNTL)",
+        "wy2026_mean_swe_pct": 48.62,
+        "strong_elnino_mean_swe_pct": 100.28
+      },
+      {
+        "dropped_station": "Vail Mountain (842:CO:SNTL)",
+        "wy2026_mean_swe_pct": 49.61,
+        "strong_elnino_mean_swe_pct": 99.42
+      },
+      {
+        "dropped_station": "Copper Mountain (415:CO:SNTL)",
+        "wy2026_mean_swe_pct": 49.4,
+        "strong_elnino_mean_swe_pct": 102.89
+      },
+      {
+        "dropped_station": "Hoosier Pass (531:CO:SNTL)",
+        "wy2026_mean_swe_pct": 49.61,
+        "strong_elnino_mean_swe_pct": 101.86
+      },
+      {
+        "dropped_station": "Fremont Pass (485:CO:SNTL)",
+        "wy2026_mean_swe_pct": 49.39,
+        "strong_elnino_mean_swe_pct": 102.17
+      },
+      {
+        "dropped_station": "Grizzly Peak (505:CO:SNTL)",
+        "wy2026_mean_swe_pct": 48.72,
+        "strong_elnino_mean_swe_pct": 102.58
+      },
+      {
+        "dropped_station": "Lake Eldora (564:CO:SNTL)",
+        "wy2026_mean_swe_pct": 48.18,
+        "strong_elnino_mean_swe_pct": 101.64
+      },
+      {
+        "dropped_station": "Independence Pass (538:CO:SNTL)",
+        "wy2026_mean_swe_pct": 49.41,
+        "strong_elnino_mean_swe_pct": 100.17
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "GOAL-elnino-rockies-demo-001",
+  "title": "Super El Nino, Global Warming & Colorado Rockies Powder (Winter Park - Vail - Breckenridge)",
+  "stage": "post_run",
+  "user_intent": "Empirically investigate on-graph using Google Colab compute and public NOAA/NRCS SNOTEL data: (1) whether Super El Nino is caused by global warming, (2) whether Winter 2025-26 was truly one of the worst snow seasons in the Winter Park-Vail-Breckenridge triangle (anti-bias check), (3) whether the 2026-27 strong/super El Nino implies 'lots of powder' vs. warranted ambiguity, and (4) how worst-to-best interannual snowpack whiplash physically and statistically adds up.",
+  "compute_backend": "Google Colab (remote ephemeral VM \u2014 verified 0.00 CU spent, 0.00 CU/hr post-teardown)",
+  "waves": [
+    {
+      "id": "W1",
+      "label": "Scope, December 2026 ENSO Grounding & Public Data Acquisition (Colab)",
+      "nodes": [
+        {
+          "id": "N1_scope_and_current_enso",
+          "label": "Anchor Dec 2026 NOAA CPC ENSO/RONI state, triangle stations & validity criteria",
+          "state": "passed",
+          "summary": "Verified Dec 10, 2026 NOAA CPC El Nino Advisory (Nino-3.4 +2.3C, Nino-3 +3.6C, Nino-1+2 +5.0C; >81% strong-to-very-strong persistence JFM 2027; RONI methodology) and selected 8 Central Triangle + 3 Southern + 3 Northern Rockies SNOTEL stations."
+        },
+        {
+          "id": "N2_colab_public_data_ingest",
+          "label": "Fetch NOAA ONI/ERSSTv5 (1950-2026) & NRCS SNOTEL daily SWE/SNWD/TAVG (1981-2026) on Colab",
+          "state": "passed",
+          "summary": "Colab VM fetched 922 NOAA ONI rows (77 winters, 1950-2026), 539 ERSSTv5 rows (1982-2026), and 14/14 USDA NRCS SNOTEL stations (46 WYs each, 40 WYs for Wolf Creek Summit) in 77.0s."
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Empirical Statistical Modeling & Epistemic Sensitivity Audit (Colab)",
+      "nodes": [
+        {
+          "id": "N3_colab_empirical_analysis",
+          "label": "Run Super El Nino trend/power tests, WY2026 anti-bias check, ENSO dipole & powder SLR, and whiplash transitions",
+          "state": "passed",
+          "summary": "Confirmed WY2026 was #1 worst of 46 yrs (49.1% peak SWE, 27.0% Apr 1 SWE, +9.7F March). Exposed Rockies ENSO dipole (North r=-0.31, Triangle r=-0.02 / R^2=0.03%, South r=+0.28) and zero lag-1 persistence (r=+0.12, p=0.44)."
+        },
+        {
+          "id": "N4_colab_sensitivity_and_teardown",
+          "label": "Leave-one-event-out & station sensitivity, R^2 signal-to-noise audit, and 0.00 CU/hr Colab teardown",
+          "state": "passed",
+          "summary": "Dropping WY1983 shifts Strong/Super El Nino triangle mean from 101.4% to 96.2%; dropping any station keeps WY2026 in 48.2%-49.6%. Colab session terminated cleanly: 0.00 CU/hr, 0 active assignments."
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Non-Oversimplified Synthesis & Visual Hub Delivery",
+      "nodes": [
+        {
+          "id": "N5_report_and_visual_hub",
+          "label": "Generate uncondensed empirical report, interactive HTML Hub, and 1-to-1 goal.html",
+          "state": "passed",
+          "summary": "Rendered 1-to-1 pre/post goal HTMLs, built standalone interactive Visual Hub with all 4 Colab figures, and packaged reproducible public GitHub repo."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "N1_scope_and_current_enso",
+      "N2_colab_public_data_ingest"
+    ],
+    [
+      "N2_colab_public_data_ingest",
+      "N3_colab_empirical_analysis"
+    ],
+    [
+      "N3_colab_empirical_analysis",
+      "N4_colab_sensitivity_and_teardown"
+    ],
+    [
+      "N4_colab_sensitivity_and_teardown",
+      "N5_report_and_visual_hub"
+    ]
+  ]
+}

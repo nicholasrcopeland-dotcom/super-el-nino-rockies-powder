@@ -1,0 +1,110 @@
+{
+  "schema": "graph-run-record/1",
+  "goal_id": "GOAL-elnino-rockies-demo-001",
+  "completed_utc": "2026-12-21T04:53:49.261183+00:00",
+  "compute_receipt": {
+    "backend": "Google Colab (CPU ephemeral VM)",
+    "elapsed_seconds": 77.02,
+    "compute_units_spent": 0.0,
+    "post_teardown_usage_cu_hr": 0.0,
+    "post_teardown_active_assignments": 0,
+    "session_terminated": true
+  },
+  "data_sources": {
+    "noaa_oni": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+    "noaa_ersstv5": "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices",
+    "usda_nrcs_awdb": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data",
+    "stations_count": 14,
+    "water_years_snotel": "1981-2026 (Wolf Creek Summit: 1987-2026)",
+    "water_years_oni": "1950-2026 (77 winters)"
+  },
+  "node_execution_trace": [
+    {
+      "node": "N1_scope_and_current_enso",
+      "state": "passed",
+      "wave": "W1"
+    },
+    {
+      "node": "N2_colab_public_data_ingest",
+      "state": "passed",
+      "wave": "W1"
+    },
+    {
+      "node": "N3_colab_empirical_analysis",
+      "state": "passed",
+      "wave": "W2"
+    },
+    {
+      "node": "N4_colab_sensitivity_and_teardown",
+      "state": "passed",
+      "wave": "W2"
+    },
+    {
+      "node": "N5_report_and_visual_hub",
+      "state": "passed",
+      "wave": "W3"
+    }
+  ],
+  "artifact_checksums_sha256": {
+    "colab_research_worker.py": {
+      "bytes": 44880,
+      "sha256": "84631621c39042ba4b40f44d60d85358bda565a3f1936c25f4fa9f3595dfe481"
+    },
+    "graphs/post_run_goal.html": {
+      "bytes": 32678,
+      "sha256": "b61dfc6da42d8310f689e35e19b31973463215b0f5788b03eaaf61c13833e1c2"
+    },
+    "graphs/post_run_goal.json": {
+      "bytes": 3814,
+      "sha256": "d0cec06fb44c6d94ec383ec537745affbabc5c3453653685afae32a724037c77"
+    },
+    "graphs/pre_run_goal.html": {
+      "bytes": 32678,
+      "sha256": "429b17841bee201eaa5f440a9b16a1ee30c304d47a85328ffa4d4daab2ddc16d"
+    },
+    "graphs/pre_run_goal.json": {
+      "bytes": 3460,
+      "sha256": "bbce6e23b327a7b745a1e16e6b45ea5a7d76349b4f8d84af291d2a4a0f6ef248"
+    },
+    "index.html": {
+      "bytes": 305,
+      "sha256": "578d8d65a28fba856e777ee8de6fc59a9e0f0b0f318ac1101d14481939e14260"
+    },
+    "outputs/colab_results.json": {
+      "bytes": 32427,
+      "sha256": "1e9055df319248d9be038aeffa88aa3accdbf85d508add92254d714ef3e24ca8"
+    },
+    "outputs/el_nino_rockies_hub.html": {
+      "bytes": 1154351,
+      "sha256": "940af44a545e46202cb5daaef43e24fea7eaeaf5e4fb2ce4dcc759a3ef4533eb"
+    },
+    "outputs/fig1_oni_super_elnino.png": {
+      "bytes": 188526,
+      "sha256": "22cacefedbcaed0673257a483ce772a087f8dfe061d06a77b8829ce8c116a223"
+    },
+    "outputs/fig2_wy2026_verification.png": {
+      "bytes": 277802,
+      "sha256": "b2530861854be6c51e876b1cc4e9109f444430ee26d01d0b2922c574c7b94f97"
+    },
+    "outputs/fig3_enso_dipole_and_powder.png": {
+      "bytes": 200127,
+      "sha256": "f14da863161a17a4e59812ab47ebd5f7e1dd0017bf870f083e02c803a8bf2b96"
+    },
+    "outputs/fig4_whiplash_and_sensitivity.png": {
+      "bytes": 186055,
+      "sha256": "9c769f6bd44139d656ac87552575734b4baf4c18dc0387f7e05eeb8fe6699ba3"
+    },
+    "README.md": {
+      "bytes": 6898,
+      "sha256": "6989e02ed369f02e3584aa3a44d948f9f75943c3a6ee14e280c3a4ebc69b637a"
+    },
+    "requirements.txt": {
+      "bytes": 56,
+      "sha256": "3c1d52c769f96fa2c8cc00be964958a1a365d282b1823b79abd026def3ca8e1a"
+    },
+    "verify_outputs.py": {
+      "bytes": 1142,
+      "sha256": "769b98df0ce37a7867fc6838d2ee118c680c76945655f5b95e7139612a95251f"
+    }
+  }
+}
