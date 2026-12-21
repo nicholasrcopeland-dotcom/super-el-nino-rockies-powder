@@ -5,15 +5,16 @@
 
 ---
 
-## Live Interactive Hub & Audit Trail (Start Here)
+## Headline Report & Sealed Audit Records (Start Here)
 
-- **Deep-Cut V2 Interactive Portfolio Hub (GitHub Pages):** **[https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/)**
-- **Pre-Registered Hypotheses & Falsification Rules (sealed before compute):** [`v2/preregistration.md`](v2/preregistration.md)
-- **Independent Adversarial Verification Audit:** [`v2/records/adversarial_audit.md`](v2/records/adversarial_audit.md) (**PASS WITH CAVEATS**)
+- **Consolidated Headline Report (Deep-Cut V2, Plain English + Records Front & Center):** **[`REPORT.md`](REPORT.md)**
+- **Live Interactive Portfolio Hub (GitHub Pages):** **[https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/)**
 - **Live Timestamped & SHA-256 Hash-Chained Processing Timeline:** [`v2/records/events.jsonl`](v2/records/events.jsonl)
-- **1-to-1 Pre-Run & Post-Run Execution Graphs:** [`v2/graphs/v2_pre_run_goal.html`](v2/graphs/v2_pre_run_goal.html) → [`v2/graphs/v2_post_run_goal.html`](v2/graphs/v2_post_run_goal.html)
+- **Independent Adversarial Verification Audit:** [`v2/records/adversarial_audit.md`](v2/records/adversarial_audit.md) (**PASS WITH CAVEATS**)
+- **Pre-Registered Hypotheses & Falsification Rules (sealed before compute):** [`v2/preregistration.md`](v2/preregistration.md)
+- **1-to-1 Pre-Run & Post-Run Execution Graphs:** [`v2/graphs/v2_pre_run_goal.html`](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/v2/graphs/v2_pre_run_goal.html) → [`v2/graphs/v2_post_run_goal.html`](https://nicholasrcopeland-dotcom.github.io/super-el-nino-rockies-powder/v2/graphs/v2_post_run_goal.html)
 - **Full 378-Station Rockies Dataset (CSV):** [`v2/outputs/w1_station_summary.csv`](v2/outputs/w1_station_summary.csv)
-- **Plain-English Narratives (Phases 1–3 Archive):** [`REPORT.md`](REPORT.md) · [`FEEDBACK_LOOPS.md`](FEEDBACK_LOOPS.md)
+- **Archived Prior Reports (Phases 1–3, preserved intact):** [`archive/REPORT_phase1_2.md`](archive/REPORT_phase1_2.md) · [`archive/FEEDBACK_LOOPS_phase3.md`](archive/FEEDBACK_LOOPS_phase3.md)
 
 ---
 
